@@ -1949,9 +1949,9 @@ footer {
 }
 
 .tariffs-card {
-  background: var(--card-bg);
+  background: var(--box-bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
 }
@@ -2057,6 +2057,15 @@ footer {
 .download-source-card:hover {
   background: transparent;
   transform: none;
+}
+.legal-link-action {
+  background: var(--subtle);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.legal-link-card:hover .legal-link-action {
+  background: var(--source-hover-bg);
+  border-color: var(--source-hover-border);
 }
 
 @media (max-width: 820px) {

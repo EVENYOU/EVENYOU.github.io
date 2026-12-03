@@ -307,6 +307,240 @@ function getSourceSubtitle(lnk) {
   return host || (currentLang === 'ru' ? 'Внешний источник' : 'External source');
 }
 
+/**
+ * Преобразует любую строку (включая русские буквы) в аккуратный slug для id.
+ */
+function toSlug(str) {
+  if (!str) return 'item-' + Math.random().toString(36).slice(2, 7);
+  const ruToEn = {
+    'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y',
+    'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+    'х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'
+  };
+  const raw = typeof str === 'object' ? (str.en || str.ru || '') : String(str);
+  const s = raw.toLowerCase().split('').map(ch => ruToEn[ch] || ch).join('');
+  return s.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('item-' + Math.random().toString(36).slice(2, 7));
+}
+
+/**
+ * ────────────────────────────────────────────────────────────────────────────
+ * УМНЫЙ НОРМАЛИЗАТОР КАРТОЧКИ ПРОЕКТА (ИГРЫ ИЛИ СОФТА)
+ * ────────────────────────────────────────────────────────────────────────────
+ * Позволяет автору сайта добавлять проект в САМОМ ПРОСТОМ виде (всего 4-6 строк):
+ * {
+ *   name: "Название игры",
+ *   status: "Бесплатно",           // или "В разработке", или "4.99$"
+ *   platform: "Windows, Android",  // значки подставятся сами
+ *   desc: "Описание игры...",      // можно одну строку, можно { en, ru }
+ *   cover: "папка/обложка.png",    // по желанию
+ *   link: "https://..."            // по желанию
+ * }
+ * 
+ * Если проект уже задан в сложном формате (с specs, banner, icon, features) —
+ * нормализатор сохраняет все детали на 100%.
+ */
+function normalizeProject(p) {
+  if (!p) return null;
+  if (p._normalized) return p;
+  const copy = { ...p };
+
+  // 1. Автоматический ID
+  if (!copy.id) {
+    copy.id = toSlug(copy.name);
+  }
+
+  // 2. Студия по умолчанию
+  copy.studio = copy.studio || 'evenyou';
+
+  // 3. Обложка (поддержка простого `cover: "image.png"`, `banner: "image.png"` или `{ image: "..." }`)
+  const coverImg = (typeof copy.cover === 'string' ? copy.cover : null) ||
+                   copy.cover?.image ||
+                   (typeof copy.banner === 'string' ? copy.banner : null) ||
+                   copy.banner?.image ||
+                   (typeof copy.image === 'string' ? copy.image : '') || '';
+  copy.banner = copy.banner && typeof copy.banner === 'object'
+    ? { ...copy.banner, image: coverImg }
+    : { image: coverImg };
+
+  // 4. Иконка (поддержка `icon: "image.png"`, `icon: "SCR"` или объекта)
+  if (!copy.icon || typeof copy.icon === 'string') {
+    const iconStr = copy.icon || '';
+    const isImg = /\.(png|jpg|jpeg|webp|svg|gif)$/i.test(iconStr);
+    const rawName = typeof copy.name === 'object' ? (copy.name.en || copy.name.ru || 'EV') : String(copy.name || 'EV');
+    copy.icon = {
+      image: isImg ? iconStr : '',
+      text: !isImg && iconStr ? iconStr : rawName.slice(0, 2).toUpperCase(),
+      bg: copy.iconBg || '#1d1d1f',
+      color: copy.iconColor || '#ffffff'
+    };
+  }
+
+  // 5. Статус и модель цены (поддержка простой строки `status: "Бесплатно" / "В разработке" / "4.99$"`)
+  const rawStatus = copy.status;
+  const rawPrice = copy.price || copy.specs?.price;
+  let statusType = copy.pricing || (typeof rawStatus === 'object' ? rawStatus?.type : null) || '';
+  let statusLabel = typeof rawStatus === 'object' ? (rawStatus?.label || rawStatus) : rawStatus;
+
+  const statusStr = String(typeof statusLabel === 'object' ? (statusLabel.ru || statusLabel.en || '') : (statusLabel || '')).toLowerCase();
+  const priceStr = String(typeof rawPrice === 'object' ? (rawPrice.ru || rawPrice.en || '') : (rawPrice || '')).toLowerCase();
+
+  if (statusStr.includes('разработ') || statusStr.includes('dev') || copy.dev) {
+    statusType = 'dev';
+    if (!statusLabel) statusLabel = { en: 'In Development', ru: 'В разработке' };
+  } else if (statusStr.includes('концепт') || statusStr.includes('concept')) {
+    statusType = 'concept';
+    if (!statusLabel) statusLabel = { en: 'Concept', ru: 'Концепт' };
+  } else if (statusStr.includes('архив') || statusStr.includes('arch')) {
+    statusType = 'arch';
+    if (!statusLabel) statusLabel = { en: 'Archived', ru: 'Архив' };
+  } else if (statusStr.includes('$') || statusStr.includes('плат') || statusStr.includes('paid') || priceStr.includes('$') || priceStr.includes('paid')) {
+    statusType = 'paid';
+    if (!statusLabel) statusLabel = rawPrice || { en: 'Paid', ru: 'Платно' };
+  } else if (!statusType) {
+    statusType = 'free';
+    if (!statusLabel) statusLabel = { en: 'Free', ru: 'Бесплатно' };
+  }
+
+  copy.pricing = copy.pricing || statusType;
+  copy.status = { type: statusType, label: statusLabel };
+
+  // 6. Характеристики specs (поддержка platform, genre, year, price прямо на верхнем уровне)
+  copy.specs = copy.specs ? { ...copy.specs } : {};
+  if (copy.platform && !copy.specs.platform) copy.specs.platform = copy.platform;
+  if (!copy.specs.platform) copy.specs.platform = 'Windows, macOS';
+  if (copy.genre && !copy.specs.genre) copy.specs.genre = copy.genre;
+  if (copy.year && !copy.specs.year) copy.specs.year = copy.year;
+  if (copy.language && !copy.specs.language) copy.specs.language = copy.language;
+  if (copy.age && !copy.specs.age) copy.specs.age = copy.age;
+  if (!copy.specs.price) copy.specs.price = rawPrice || statusLabel;
+
+  // 7. Описание (поддержка `desc: "..."` или `about: "..."`)
+  if (!copy.description && (copy.desc || copy.about)) {
+    copy.description = copy.desc || copy.about;
+  }
+
+  // 8. Ссылки (поддержка `link: "https://..."` или `url: "..."`)
+  if (!copy.links && !copy.downloads) {
+    const singleLink = copy.link || copy.url;
+    if (singleLink) {
+      copy.links = [{
+        label: copy.linkLabel || { en: 'Open / Download', ru: 'Скачать / Перейти' },
+        url: singleLink
+      }];
+    } else {
+      copy.links = [];
+    }
+  }
+
+  // 9. Правовые документы (поддержка `legalLinks` или простых полей `privacyPolicy` / `termsOfUse`)
+  const normalizedLegal = Array.isArray(copy.legalLinks) ? [...copy.legalLinks] : [];
+  if (copy.privacyPolicy && !normalizedLegal.some(l => l.url === copy.privacyPolicy)) {
+    normalizedLegal.push({
+      type: 'privacy',
+      label: { en: 'Privacy Policy', ru: 'Политика конфиденциальности' },
+      url: copy.privacyPolicy
+    });
+  }
+  if (copy.termsOfUse && !normalizedLegal.some(l => l.url === copy.termsOfUse)) {
+    normalizedLegal.push({
+      type: 'terms',
+      label: { en: 'Terms of Use', ru: 'Условия использования' },
+      url: copy.termsOfUse
+    });
+  }
+  copy.legalLinks = normalizedLegal;
+
+  // 10. Особенности features и скриншоты
+  copy.features = copy.features || [];
+  copy.screenshots = copy.screenshots || copy.images || [];
+
+  copy._normalized = true;
+  return copy;
+}
+
+/**
+ * ────────────────────────────────────────────────────────────────────────────
+ * УМНЫЙ НОРМАЛИЗАТОР КАРТОЧКИ НОВОСТИ
+ * ────────────────────────────────────────────────────────────────────────────
+ * Позволяет добавлять новость в САМОМ ПРОСТОМ виде (всего 3-5 строк):
+ * {
+ *   title: "Заголовок новости",
+ *   date: "Ноябрь 2026",
+ *   text: "Текст новости или анонса...",
+ *   tag: "Девлог",                  // "Анонс", "Девлог" или "Релиз"
+ *   cover: "папка/обложка.png",     // по желанию
+ *   link: "https://..."             // по желанию
+ * }
+ */
+function normalizeNews(n) {
+  if (!n) return null;
+  if (n._normalized) return n;
+  const copy = { ...n };
+
+  // 1. Автоматический ID
+  if (!copy.id) {
+    copy.id = toSlug(copy.title);
+  }
+
+  // 2. Дата и тег
+  copy.date = copy.date || '2026';
+  copy.tag = copy.tag || { en: 'News', ru: 'Новость' };
+
+  // 3. Категория фильтра (announcement, devlog, release)
+  if (!copy.category) {
+    const tagStr = String(typeof copy.tag === 'object' ? (copy.tag.ru || copy.tag.en || '') : copy.tag).toLowerCase();
+    if (tagStr.includes('девлог') || tagStr.includes('devlog')) copy.category = 'devlog';
+    else if (tagStr.includes('релиз') || tagStr.includes('release')) copy.category = 'release';
+    else copy.category = 'announcement';
+  }
+
+  // 4. Текст / тело новости (поддержка `text: "..."`, `content: "..."`, массива строк)
+  if (!copy.body && (copy.text || copy.content || copy.desc)) {
+    const rawText = copy.text || copy.content || copy.desc;
+    copy.body = Array.isArray(rawText) ? rawText : [rawText];
+  } else if (!copy.body) {
+    copy.body = [];
+  } else if (!Array.isArray(copy.body)) {
+    copy.body = [copy.body];
+  }
+
+  // 5. Краткое резюме для карточки в каталоге
+  if (!copy.summary) {
+    const firstPara = copy.body[0];
+    if (typeof firstPara === 'string') {
+      copy.summary = firstPara.length > 140 ? firstPara.slice(0, 140) + '…' : firstPara;
+    } else if (firstPara && typeof firstPara === 'object') {
+      const en = firstPara.en ? (firstPara.en.length > 140 ? firstPara.en.slice(0, 140) + '…' : firstPara.en) : '';
+      const ru = firstPara.ru ? (firstPara.ru.length > 140 ? firstPara.ru.slice(0, 140) + '…' : firstPara.ru) : '';
+      copy.summary = { en, ru };
+    } else {
+      copy.summary = '';
+    }
+  }
+
+  // 6. Обложка (поддержка `cover: "image.png"` или `{ image: "..." }`)
+  const coverImg = (typeof copy.cover === 'string' ? copy.cover : null) ||
+                   copy.cover?.image ||
+                   (typeof copy.image === 'string' ? copy.image : '') || '';
+  copy.cover = copy.cover && typeof copy.cover === 'object'
+    ? { ...copy.cover, image: coverImg }
+    : { image: coverImg };
+
+  // 7. Ссылки
+  if (!copy.links && (copy.link || copy.url)) {
+    copy.links = [{
+      label: copy.linkLabel || { en: 'Open Link', ru: 'Перейти' },
+      url: copy.link || copy.url
+    }];
+  } else {
+    copy.links = copy.links || [];
+  }
+
+  copy.screenshots = copy.screenshots || [];
+  copy._normalized = true;
+  return copy;
+}
+
 
 /* ══════════════════════════════════════════════════════════════════════════
    5. ГЕНЕРАЦИЯ HTML ДЛЯ КАРТОЧЕК ПРОЕКТОВ И НОВОСТЕЙ В КАТАЛОГЕ
@@ -444,22 +678,24 @@ function setNewsFilter(filter) {
 
 function matchesGameFilter(game, filter) {
   if (filter === 'all') return true;
+  const p = normalizeProject(game);
   if (filter === 'paid') {
-    return game.pricing === 'paid' || game.status?.type === 'paid';
+    return p.pricing === 'paid' || p.status?.type === 'paid';
   }
   if (filter === 'free') {
-    return game.pricing === 'free' || game.status?.type === 'free';
+    return p.pricing === 'free' || p.status?.type === 'free';
   }
   if (filter === 'dev') {
-    const labelEn = typeof game.status?.label === 'object' ? (game.status.label.en || '') : String(game.status?.label || '');
-    return game.status?.type === 'dev' || labelEn.toLowerCase().includes('dev');
+    const labelEn = typeof p.status?.label === 'object' ? (p.status.label.en || '') : String(p.status?.label || '');
+    return p.status?.type === 'dev' || labelEn.toLowerCase().includes('dev');
   }
   return true;
 }
 
 function matchesNewsFilter(newsItem, filter) {
   if (filter === 'all') return true;
-  return newsItem.category === filter;
+  const n = normalizeNews(newsItem);
+  return n.category === filter;
 }
 
 /**
@@ -525,17 +761,21 @@ function renderSite() {
   }
 
   // 2. Отрисовываем сетку «Наши игры» (#games-grid)
+  if (data.games) data.games = data.games.map(normalizeProject);
   const allGames = data.games || [];
   const filteredGames = allGames.filter(g => matchesGameFilter(g, currentGameFilter));
   document.getElementById('games-grid').innerHTML = filteredGames.map(renderCardHtml).join('');
 
   // 3. Отрисовываем сетку «Программы и ОС» (#software-grid)
+  if (data.software) data.software = data.software.map(normalizeProject);
+  if (data.concepts) data.concepts = data.concepts.map(normalizeProject);
   const allSoftware = data.software || data.concepts || [];
   document.getElementById('software-grid').innerHTML = allSoftware.map(renderCardHtml).join('');
 
   // 4. Отрисовываем сетку «Новости и девлог» (#news-grid)
   const newsGridEl = document.getElementById('news-grid');
   if (newsGridEl) {
+    if (data.news) data.news = data.news.map(normalizeNews);
     const allNews = data.news || [];
     const filteredNews = allNews.filter(n => matchesNewsFilter(n, currentNewsFilter));
     newsGridEl.innerHTML = filteredNews.map(renderNewsCardHtml).join('');
@@ -568,9 +808,15 @@ function renderSite() {
  */
 function findProjectById(id) {
   const data = window.SITE_DATA;
-  return (data.games || []).find(g => g.id === id) ||
-         (data.software || []).find(s => s.id === id) ||
-         (data.concepts || []).find(c => c.id === id);
+  if (!data) return null;
+  const all = [...(data.games || []), ...(data.software || []), ...(data.concepts || [])];
+  const found = all.find(g => {
+    if (!g) return false;
+    if (g.id === id) return true;
+    if (toSlug(g.name) === id) return true;
+    return false;
+  });
+  return found ? normalizeProject(found) : null;
 }
 
 /**
@@ -578,7 +824,14 @@ function findProjectById(id) {
  */
 function findNewsById(id) {
   const data = window.SITE_DATA;
-  return (data.news || []).find(n => n.id === id);
+  if (!data) return null;
+  const found = (data.news || []).find(n => {
+    if (!n) return false;
+    if (n.id === id) return true;
+    if (toSlug(n.title) === id) return true;
+    return false;
+  });
+  return found ? normalizeNews(found) : null;
 }
 
 
@@ -739,6 +992,40 @@ function renderModalInnerHtml(project) {
         `).join('')}
        </div>`;
 
+  // Блок правовых документов (Политика конфиденциальности, Условия использования и др.)
+  const legalLinks = project.legalLinks || [];
+  const legalLinksSecHtml = legalLinks.length === 0 ? '' : `
+    <div class="modal-sec">
+      <p class="modal-sec-label">${isRu ? 'Правовые документы' : 'Legal'}</p>
+      <div class="download-sources-list legal-links-list">
+        ${legalLinks.map(doc => {
+          const isPrivacy = doc.type === 'privacy';
+          const iconSvg = isPrivacy
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+            : `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+          const subText = doc.desc ? t(doc.desc) : (isRu ? 'Документ Evenyou Studio' : 'Evenyou Studio document');
+          return `
+            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="download-source-card legal-link-card">
+              <div class="download-source-left">
+                <div class="download-source-icon">
+                  ${iconSvg}
+                </div>
+                <div class="download-source-info">
+                  <p class="download-source-title">${t(doc.label, 'Document', 'Документ')}</p>
+                  <p class="download-source-sub">${subText}</p>
+                </div>
+              </div>
+              <span class="download-source-action legal-link-action">
+                <span>${isRu ? 'Открыть' : 'Read'}</span>
+                <span>↗</span>
+              </span>
+            </a>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
   // Юридическая сноска в самом конце открытой карточки (мелким шрифтом, как про Apple, Microsoft, Google):
   // - если у проекта задано поле `note: { en: "...", ru: "..." }` в data.js, оно выводится абзацем выше;
   // - общий правовой текст берётся из `SITE_DATA.studio.legalNote` в data.js.
@@ -848,6 +1135,8 @@ function renderModalInnerHtml(project) {
         <p class="modal-sec-label">${isRu ? 'Варианты загрузки (источники)' : 'Download Options (Sources)'}</p>
         ${downloadSourcesHtml}
       </div>
+
+      ${legalLinksSecHtml}
 
       <div class="modal-sec">
         <p class="modal-sec-label">${isRu ? 'Все характеристики' : 'Specifications'}</p>

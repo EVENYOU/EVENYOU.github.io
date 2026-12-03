@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Условия использования EvenAudio · Evenyou Studio</title>
+
+  <!-- Иконка вкладки браузера (Favicon) -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Локальный шрифт Inter (GDPR-совместимо) -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <!-- Базовые стили сайта Evenyou Studio -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ==========================================================================
+       СТИЛИ СТРАНИЦЫ ЮРИДИЧЕСКОГО ДОКУМЕНТА EVENAUDIO
+       ========================================================================== */
+    :root {
+      --doc-radius: 18px;
+      --doc-card-bg: var(--box-bg);
+    }
+
+    .policy-page {
+      padding-top: 6rem;
+      padding-bottom: 5rem;
+    }
+
+    .policy-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Верхняя строка: назад на сайт + переключатель документов */
+    .policy-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .policy-nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
+    }
+
+    .policy-nav-back:hover {
+      opacity: 0.75;
+    }
+
+    .doc-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 3px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 980px;
+    }
+
+    .doc-switcher a {
+      padding: 0.38rem 0.9rem;
+      border-radius: 980px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--mid);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .doc-switcher a:hover {
+      color: var(--fg);
+    }
+
+    .doc-switcher a.active {
+      background: var(--fg);
+      color: var(--btn-primary-fg);
+    }
+
+    /* Шапка документа */
+    .policy-header {
+      margin-bottom: 2.25rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .policy-app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #211638, #0e0a1a);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .policy-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .policy-app-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.25;
+    }
+
+    .policy-app-sub {
+      font-size: 0.8rem;
+      color: var(--mid);
+      margin-top: 0.1rem;
+    }
+
+    .policy-app-sub code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--mid);
+    }
+
+    .policy-title {
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 1rem;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.75rem;
+      font-size: 0.85rem;
+      color: var(--mid);
+    }
+
+    .policy-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .policy-meta strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .policy-meta a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .policy-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Вводный абзац документа */
+    .policy-intro {
+      margin-bottom: 2.25rem;
+    }
+
+    .policy-intro p {
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--fg);
+      margin-bottom: 0.9rem;
+    }
+
+    .policy-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-intro a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .policy-intro a:hover {
+      text-decoration: underline;
+    }
+
+    /* Оглавление (Table of Contents — намеренно <div>, а не <nav>, чтобы не конфликтовать с фиксированной шапкой) */
+    .policy-toc {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--doc-radius);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .policy-toc-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      margin-bottom: 0.9rem;
+    }
+
+    .policy-toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem;
+    }
+
+    .policy-toc-list a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      line-height: 1.45;
+    }
+
+    .policy-toc-list a:hover {
+      color: var(--blue);
+    }
+
+    .policy-toc-list .toc-num {
+      color: var(--mid);
+      font-size: 0.78rem;
+      font-weight: 500;
+      min-width: 1.35rem;
+    }
+
+    /* Основные секции документа */
+    .policy-section {
+      margin-bottom: 2.6rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .policy-section-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .policy-section-num {
+      color: var(--blue);
+      font-size: 1.05rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .policy-section p {
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: var(--fg);
+      margin-bottom: 0.95rem;
+      font-weight: 400;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 0.75rem 0 1.15rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .policy-section li {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--fg);
+    }
+
+    .policy-section a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .policy-section a:hover {
+      text-decoration: underline;
+    }
+
+    .policy-section code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 0.1em 0.42em;
+      border-radius: 6px;
+      color: var(--fg);
+    }
+
+    /* Карточка контактов */
+    .policy-contact-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--doc-radius);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .policy-contact-card .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--fg);
+    }
+
+    .policy-contact-card .contact-line strong {
+      min-width: 120px;
+      color: var(--mid);
+      font-weight: 500;
+    }
+
+    /* Связанный документ внизу страницы */
+    .policy-related-bar {
+      margin-top: 3rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .policy-related-label {
+      font-size: 0.86rem;
+      color: var(--mid);
+    }
+
+    .policy-related-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 980px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .policy-related-btn:hover {
+      background: var(--source-hover-bg);
+      border-color: var(--source-hover-border);
+    }
+
+    /* Переключатель языков страницы */
+    .lang-content {
+      display: none;
+    }
+
+    .lang-content.active {
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .policy-page {
+        padding-top: 5.25rem;
+      }
+      .policy-wrapper {
+        padding: 0 1.15rem;
+      }
+      .policy-toc-list {
+        grid-template-columns: 1fr;
+      }
+      .policy-contact-card .contact-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+      .policy-contact-card .contact-line strong {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (NAV)
+       ========================================================================== -->
+  <nav>
+    <div class="nav-left">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img class="nav-logo-img" src="logo.png" alt="Evenyou Studio">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-en="Main Site" data-ru="На сайт">На сайт</a></li>
+        <li><a href="EvenAudioPrivacyPolicy.html" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Политика конфиденциальности</a></li>
+        <li><a href="EvenAudioTermsOfUse.html" style="opacity:1; font-weight:500;" data-en="Terms of Use" data-ru="Условия использования">Условия использования</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Переключатель темы (Светлая / Тёмная) -->
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- Переключатель языка EN / RU -->
+      <div class="lang-toggle">
+        <button class="lang-btn" id="btn-lang-en" onclick="setPolicyLang('en')">EN</button>
+        <button class="lang-btn active" id="btn-lang-ru" onclick="setPolicyLang('ru')">RU</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================================
+       ОСНОВНОЕ СОДЕРЖИМОЕ ДОКУМЕНТА
+       ========================================================================== -->
+  <main class="policy-page">
+    <div class="policy-wrapper">
+
+      <div class="policy-top-bar">
+        <a href="index.html#software" class="policy-nav-back">
+          <span aria-hidden="true">←</span>
+          <span data-en="Back to Evenyou Studio" data-ru="Назад на сайт Evenyou Studio">Назад на сайт Evenyou Studio</span>
+        </a>
+
+        <div class="doc-switcher" aria-label="EvenAudio Legal Documents">
+          <a href="EvenAudioPrivacyPolicy.html" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Политика конфиденциальности</a>
+          <a href="EvenAudioTermsOfUse.html" class="active" data-en="Terms of Use" data-ru="Условия использования">Условия использования</a>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════════
+           РУССКАЯ ВЕРСИЯ ДОКУМЕНТА (RU)
+           ═════════════════════════════════════════════════════════════════════ -->
+      <div id="content-ru" class="lang-content active">
+
+        <header class="policy-header">
+          <div class="policy-app-badge">
+            <div class="policy-app-icon">
+              <img src="EvenAudio/logo.jpg" alt="EvenAudio">
+            </div>
+            <div>
+              <div class="policy-app-title">EvenAudio</div>
+              <div class="policy-app-sub">ID пакета: <code>com.EvenyouStudio.EvenAudio</code></div>
+            </div>
+          </div>
+          <h1 class="policy-title">Условия использования приложения EvenAudio</h1>
+          <div class="policy-meta">
+            <span><strong>Дата вступления в силу:</strong> 3 декабря 2026 г.</span>
+            <span><strong>Разработчик:</strong> Evenyou Studio (<a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>)</span>
+            <span><strong>Контакт поддержки:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
+          </div>
+        </header>
+
+        <div class="policy-intro">
+          <p>
+            Настоящие Условия использования («Условия») регулируют порядок использования мобильного приложения EvenAudio («Приложение»), разрабатываемого и поддерживаемого Evenyou Studio («Разработчик», «мы»).
+          </p>
+          <p>
+            Устанавливая, открывая или используя Приложение, вы подтверждаете, что ознакомились с настоящими Условиями и <a href="EvenAudioPrivacyPolicy.html">Политикой конфиденциальности</a>, полностью понимаете их и соглашаетесь соблюдать их. Если вы не согласны с каким-либо пунктом настоящих Условий, пожалуйста, не используйте Приложение и удалите его со своего устройства.
+          </p>
+        </div>
+
+        <div class="policy-toc" role="navigation" aria-label="Оглавление">
+          <div class="policy-toc-title">Содержание</div>
+          <ul class="policy-toc-list">
+            <li><a href="#ru-sec-1"><span class="toc-num">1.</span> Возрастные ограничения и правоспособность</a></li>
+            <li><a href="#ru-sec-2"><span class="toc-num">2.</span> Назначение Приложения</a></li>
+            <li><a href="#ru-sec-3"><span class="toc-num">3.</span> Лицензия, запрет реверс-инжиниринга и злоупотреблений</a></li>
+            <li><a href="#ru-sec-4"><span class="toc-num">4.</span> Пользовательский контент, локальные файлы и резервные копии</a></li>
+            <li><a href="#ru-sec-5"><span class="toc-num">5.</span> Сторонние онлайн-источники (тексты песен и метаданные)</a></li>
+            <li><a href="#ru-sec-6"><span class="toc-num">6.</span> Тарифы, подписки, разовая покупка (Lifetime) и реклама</a></li>
+            <li><a href="#ru-sec-7"><span class="toc-num">7.</span> Экспериментальные функции (Beta), бета-тестирование и обновления</a></li>
+            <li><a href="#ru-sec-8"><span class="toc-num">8.</span> Интеллектуальная собственность</a></li>
+            <li><a href="#ru-sec-9"><span class="toc-num">9.</span> Отказ от гарантий («Как есть») и ограничение ответственности</a></li>
+            <li><a href="#ru-sec-10"><span class="toc-num">10.</span> Прекращение доступа и изменение Условий</a></li>
+            <li><a href="#ru-sec-11"><span class="toc-num">11.</span> Применимое право и контакты</a></li>
+          </ul>
+        </div>
+
+        <section class="policy-section" id="ru-sec-1">
+          <h2 class="policy-section-title"><span class="policy-section-num">1.</span> Возрастные ограничения и правоспособность</h2>
+          <p>
+            <strong>1.1.</strong> Используя Приложение, вы подтверждаете, что достигли минимального возраста, установленного законодательством вашей страны для самостоятельного принятия цифровых соглашений (не менее 13 лет, либо 16 лет в странах ЕЭЗ, если иное не установлено местным правом), либо используете Приложение с согласия и под контролем родителя или законного опекуна.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-2">
+          <h2 class="policy-section-title"><span class="policy-section-num">2.</span> Назначение Приложения</h2>
+          <p>
+            <strong>2.1.</strong> EvenAudio — это локальный офлайн-аудиоплеер для воспроизведения и организации аудиофайлов, уже хранящихся на устройстве пользователя.
+          </p>
+          <p>
+            <strong>2.2.</strong> Приложение не является музыкальным стриминговым сервисом, не распространяет и не продаёт защищённые авторским правом музыкальные произведения, а также не содержит средств для скачивания пиратского контента.
+          </p>
+          <p>
+            <strong>2.3.</strong> В Приложение могут быть включены демонстрационные аудиозаписи, созданные непосредственно Evenyou Studio без обременения правами третьих лиц (Royalty-Free), предназначенные исключительно для ознакомления с возможностями плеера.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-3">
+          <h2 class="policy-section-title"><span class="policy-section-num">3.</span> Лицензия, запрет реверс-инжиниринга и злоупотреблений</h2>
+          <p>
+            <strong>3.1.</strong> При условии соблюдения настоящих Условий Evenyou Studio предоставляет вам ограниченную, неисключительную, непередаваемую, не подлежащую сублицензированию и отзывную лицензию на установку и использование Приложения исключительно в личных некоммерческих целях.
+          </p>
+          <p>
+            <strong>3.2.</strong> Вам строго запрещается:
+          </p>
+          <ul>
+            <li>осуществлять реверс-инжиниринг (обратную разработку), декомпиляцию, дизассемблирование, расшифровку, извлечение исходного кода, алгоритмов, структур данных, ассетов или встроенных ресурсов Приложения (<code>APK</code>/<code>AAB</code>), за исключением случаев, прямо разрешённых применимым законом вопреки настоящему запрету;</li>
+            <li>модифицировать, патчить, переупаковывать Приложение, создавать производные сборки («моды», «взломанные» или «крякнутые» версии) и распространять их через сторонние сайты, каналы или каталоги;</li>
+            <li>пытаться обойти, отключить, подменить или взломать механизмы проверки подписок Google Play Billing, тарифные ограничения (Plus, Premium, Premium Lifetime, Max), рекламные модули, проверки версий или защитные механизмы Приложения;</li>
+            <li>злоупотреблять онлайн-функциями Приложения, включая отправку массовых автоматизированных запросов, скриптов, скрапинг или создание чрезмерной нагрузки на сторонние API и серверы обновлений;</li>
+            <li>удалять, скрывать или изменять уведомления об авторских правах, логотипы и товарные знаки EvenAudio и Evenyou Studio;</li>
+            <li>использовать Приложение для каких-либо незаконных действий или в нарушение прав третьих лиц.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="ru-sec-4">
+          <h2 class="policy-section-title"><span class="policy-section-num">4.</span> Пользовательский контент, локальные файлы и резервные копии</h2>
+          <p>
+            <strong>4.1.</strong> Все аудиофайлы, обложки, плейлисты и пользовательские файлы текстов песен (<code>.lrc</code>, <code>.ttml</code>, <code>.txt</code>), добавленные вами в Приложение, хранятся локально на вашем устройстве.
+          </p>
+          <p>
+            <strong>4.2.</strong> Вы несёте единоличную ответственность за законность происхождения, хранения и использования ваших локальных аудиофайлов, изображений и текстов песен, а также за соблюдение авторских прав третьих лиц.
+          </p>
+          <p>
+            <strong>4.3. Редактирование файлов на устройстве:</strong> Приложение предоставляет опциональные инструменты редактирования ID3-тегов, обложек и переименования файлов. Активируя функцию изменения системных файлов на накопителе устройства, вы принимаете на себя ответственность за изменения, вносимые в ваши файлы. Мы настоятельно рекомендуем регулярно создавать резервную копию (<code>.zip</code>) или хранить копии важных аудиозаписей отдельно.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-5">
+          <h2 class="policy-section-title"><span class="policy-section-num">5.</span> Сторонние онлайн-источники (тексты песен и метаданные)</h2>
+          <p>
+            <strong>5.1.</strong> Для вашего удобства Приложение может по вашему запросу обращаться к открытым сторонним сервисам для поиска текстов песен (например, LrcLib, lyrics.ovh) и определения метаданных/жанров (например, iTunes Search API, MusicBrainz), передавая только базовые данные трека (название и исполнителя).
+          </p>
+          <p>
+            <strong>5.2.</strong> Evenyou Studio не владеет, не контролирует, не редактирует и не продаёт тексты песен, полученные из сторонних источников, и не гарантирует их доступность, точность, полноту или бесперебойную работу сторонних сервисов.
+          </p>
+          <p>
+            <strong>5.3.</strong> Даже при наличии платной подписки вы оплачиваете программные функции и визуальные возможности самого Приложения, а не доступ к сторонним базам текстов песен.
+          </p>
+          <p>
+            <strong>5.4.</strong> Если вы являетесь правообладателем и считаете, что какой-либо материал в Приложении нарушает ваши права, свяжитесь с нами по адресу <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a> для оперативного рассмотрения обращения.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-6">
+          <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Тарифы, подписки, разовая покупка (Lifetime) и реклама</h2>
+          <p>
+            <strong>6.1.</strong> Базовая версия Приложения (Free) предоставляется бесплатно и может содержать рекламу сторонних сетей (включая Google AdMob) в соответствии с политиками Google Play.
+          </p>
+          <p>
+            <strong>6.2.</strong> Расширенные функции доступны в рамках платных тарифных планов (Plus, Premium, Max — автопродлеваемые подписки, а также Premium Lifetime — разовая покупка).
+          </p>
+          <p>
+            <strong>6.3. Оплата и автопродление:</strong> Все покупки обрабатываются исключительно через систему Google Play Billing. Подписки автоматически продлеваются в конце каждого расчётного периода, если вы не отмените их в настройках подписок Google Play минимум за 24 часа до окончания текущего периода.
+          </p>
+          <p>
+            <strong>6.4. Отмена и возврат средств:</strong> Управление подписками, их отмена и запросы на возврат средств осуществляются через ваш аккаунт Google Play в соответствии с <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">правилами возврата Google Play</a>. Удаление Приложения с устройства не отменяет активную подписку автоматически.
+          </p>
+          <p>
+            <strong>6.5. Значение «Lifetime» (Навсегда):</strong> Разовая покупка Premium Lifetime предоставляет доступ к функциям тарифа Premium на весь срок активного существования и официальной поддержки Приложения EvenAudio, без регулярных платежей. Она не гарантирует бессрочную работу сторонних онлайн-сервисов и не включает отдельные будущие продукты или серверные тарифы (например, Max), если прямо не указано иное.
+          </p>
+          <p>
+            <strong>6.6. Изменение цен и состава тарифов:</strong> Мы оставляем за собой право изменять стоимость подписок и перечень функций в будущих версиях. Для действующих подписчиков любые изменения цены применяются только после предварительного уведомления и подтверждения через Google Play.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-7">
+          <h2 class="policy-section-title"><span class="policy-section-num">7.</span> Экспериментальные функции (Beta), бета-тестирование и обновления</h2>
+          <p>
+            <strong>7.1.</strong> Отдельные функции Приложения, отмеченные бейджем <code>BETA</code> (включая, но не ограничиваясь гибридной побуквенной/послоговой синхронизацией текста), находятся в стадии тестирования. Они могут работать с неточностями на отдельных аудиофайлах, изменяться, временно отключаться или дорабатываться без предварительного уведомления.
+          </p>
+          <p>
+            <strong>7.2.</strong> Тестовые и предварительные сборки Приложения могут иметь ограниченный срок действия. По завершении этапа тестирования или при выходе критического обновления Приложение может запросить обновление до актуальной версии из Google Play (с сохранением возможности экспорта вашей библиотеки в <code>.zip</code>).
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-8">
+          <h2 class="policy-section-title"><span class="policy-section-num">8.</span> Интеллектуальная собственность</h2>
+          <p>
+            <strong>8.1.</strong> Все права на Приложение, включая программный код, интерфейс, анимации, дизайн, тексты интерфейса, встроенные демо-аудиозаписи, названия и логотипы EvenAudio и Evenyou, принадлежат Evenyou Studio и охраняются законодательством об интеллектуальной собственности.
+          </p>
+          <p>
+            <strong>8.2.</strong> Названия сторонних систем и платформ (таких как Android, Google Play, Google AdMob и др.) являются собственностью соответствующих правообладателей и упоминаются исключительно в информационных целях; EvenAudio не является официальным продуктом этих компаний и не аффилировано с ними.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-9">
+          <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Отказ от гарантий («Как есть») и ограничение ответственности</h2>
+          <p>
+            <strong>9.1.</strong> Приложение предоставляется на условиях «КАК ЕСТЬ» (AS IS) и «ПО МЕРЕ ДОСТУПНОСТИ» (AS AVAILABLE) без каких-либо прямых или подразумеваемых гарантий, включая гарантии безошибочной работы, совместимости со всеми моделями устройств Android, версиями ОС, системными эквалайзерами или сторонними форматами файлов.
+          </p>
+          <p>
+            <strong>9.2.</strong> В максимально допустимой законом степени Evenyou Studio не несёт ответственности за:
+          </p>
+          <ul>
+            <li>случайную потерю, повреждение или удаление пользовательских аудиофайлов, плейлистов или данных на устройстве;</li>
+            <li>перебои в работе сторонних сервисов (API текстов, метаданных, Google Play, рекламных сетей);</li>
+            <li>любые косвенные, случайные, особые или последующие убытки, упущенную выгоду или потерю данных, возникшие в результате использования или невозможности использования Приложения.</li>
+          </ul>
+          <p>
+            <strong>9.3.</strong> В любом случае совокупная ответственность Evenyou Studio перед пользователем по любым требованиям, связанным с Приложением, ограничивается суммой, фактически уплаченной пользователем за Приложение или подписку в течение последних 12 месяцев (либо 0, если Приложение использовалось бесплатно).
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-10">
+          <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Прекращение доступа и изменение Условий</h2>
+          <p>
+            <strong>10.1.</strong> Мы вправе ограничить или прекратить ваш доступ к Приложению или его отдельным функциям в случае нарушения настоящих Условий (включая использование взломанных сборок, попытки обхода биллинга или злоупотребление API).
+          </p>
+          <p>
+            <strong>10.2.</strong> Мы можем периодически обновлять настоящие Условия. Актуальная редакция всегда публикуется на сайте <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a> с указанием даты последнего обновления. Продолжение использования Приложения после публикации изменений означает ваше согласие с обновлёнными Условиями.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-11">
+          <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Применимое право и контакты</h2>
+          <p>
+            <strong>11.1.</strong> Настоящие Условия регулируются и толкуются в соответствии с законодательством Республики Казахстан, без ущерба для обязательных норм защиты прав потребителей в стране вашего проживания.
+          </p>
+          <p>
+            <strong>11.2.</strong> По всем вопросам, предложениям, запросам поддержки и юридическим обращениям свяжитесь с нами:
+          </p>
+          <div class="policy-contact-card">
+            <div class="contact-line">
+              <strong>Студия:</strong>
+              <span>Evenyou Studio</span>
+            </div>
+            <div class="contact-line">
+              <strong>Сайт:</strong>
+              <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>
+            </div>
+            <div class="contact-line">
+              <strong>Email:</strong>
+              <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="policy-related-bar">
+          <span class="policy-related-label">Связанный правовой документ EvenAudio</span>
+          <a href="EvenAudioPrivacyPolicy.html" class="policy-related-btn">
+            <span>Политика конфиденциальности</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div>
+
+
+      <!-- ═════════════════════════════════════════════════════════════════════
+           АНГЛИЙСКАЯ ВЕРСИЯ ДОКУМЕНТА (EN)
+           ═════════════════════════════════════════════════════════════════════ -->
+      <div id="content-en" class="lang-content">
+
+        <header class="policy-header">
+          <div class="policy-app-badge">
+            <div class="policy-app-icon">
+              <img src="EvenAudio/logo.jpg" alt="EvenAudio">
+            </div>
+            <div>
+              <div class="policy-app-title">EvenAudio</div>
+              <div class="policy-app-sub">Package ID: <code>com.EvenyouStudio.EvenAudio</code></div>
+            </div>
+          </div>
+          <h1 class="policy-title">EvenAudio Terms of Use</h1>
+          <div class="policy-meta">
+            <span><strong>Effective Date:</strong> December 3, 2026</span>
+            <span><strong>Developer:</strong> Evenyou Studio (<a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>)</span>
+            <span><strong>Support Contact:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
+          </div>
+        </header>
+
+        <div class="policy-intro">
+          <p>
+            These Terms of Use ("Terms") govern your access to and use of the EvenAudio mobile application ("App"), developed and maintained by Evenyou Studio ("Developer", "we", "us").
+          </p>
+          <p>
+            By downloading, installing, or using the App, you confirm that you have read, understood, and agree to be bound by these Terms and our <a href="EvenAudioPrivacyPolicy.html">Privacy Policy</a>. If you do not agree to these Terms, please do not use the App and uninstall it from your device.
+          </p>
+        </div>
+
+        <div class="policy-toc" role="navigation" aria-label="Table of Contents">
+          <div class="policy-toc-title">Contents</div>
+          <ul class="policy-toc-list">
+            <li><a href="#en-sec-1"><span class="toc-num">1.</span> Eligibility</a></li>
+            <li><a href="#en-sec-2"><span class="toc-num">2.</span> Purpose of the App</a></li>
+            <li><a href="#en-sec-3"><span class="toc-num">3.</span> License, Prohibition of Reverse Engineering & Abuse</a></li>
+            <li><a href="#en-sec-4"><span class="toc-num">4.</span> User Content, Local Files & Backups</a></li>
+            <li><a href="#en-sec-5"><span class="toc-num">5.</span> Third-Party Online Services (Lyrics & Metadata)</a></li>
+            <li><a href="#en-sec-6"><span class="toc-num">6.</span> Plans, Subscriptions, Lifetime Purchase & Advertising</a></li>
+            <li><a href="#en-sec-7"><span class="toc-num">7.</span> Experimental (Beta) Features, Testing Builds & Mandatory Updates</a></li>
+            <li><a href="#en-sec-8"><span class="toc-num">8.</span> Intellectual Property</a></li>
+            <li><a href="#en-sec-9"><span class="toc-num">9.</span> Disclaimer of Warranties ("AS IS") & Limitation of Liability</a></li>
+            <li><a href="#en-sec-10"><span class="toc-num">10.</span> Termination & Changes to These Terms</a></li>
+            <li><a href="#en-sec-11"><span class="toc-num">11.</span> Governing Law & Contact Information</a></li>
+          </ul>
+        </div>
+
+        <section class="policy-section" id="en-sec-1">
+          <h2 class="policy-section-title"><span class="policy-section-num">1.</span> Eligibility</h2>
+          <p>
+            <strong>1.1.</strong> By using the App, you represent that you meet the minimum legal age required in your jurisdiction to consent to digital terms (at least 13 years old, or 16 in the EEA where applicable), or that you are using the App with the consent and supervision of a parent or legal guardian.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-2">
+          <h2 class="policy-section-title"><span class="policy-section-num">2.</span> Purpose of the App</h2>
+          <p>
+            <strong>2.1.</strong> EvenAudio is a local offline audio player designed to play and organize audio files already stored on your device.
+          </p>
+          <p>
+            <strong>2.2.</strong> The App is not a music streaming service, does not distribute or sell copyrighted music tracks, and does not provide tools to download copyrighted content.
+          </p>
+          <p>
+            <strong>2.3.</strong> The App may include original royalty-free demonstration tracks synthesized by Evenyou Studio solely to showcase player functionality.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-3">
+          <h2 class="policy-section-title"><span class="policy-section-num">3.</span> License, Prohibition of Reverse Engineering & Abuse</h2>
+          <p>
+            <strong>3.1.</strong> Subject to your compliance with these Terms, Evenyou Studio grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to install and use the App strictly for personal, non-commercial purposes.
+          </p>
+          <p>
+            <strong>3.2.</strong> You strictly agree NOT to:
+          </p>
+          <ul>
+            <li>reverse engineer, decompile, disassemble, decrypt, or attempt to extract the source code, algorithms, data structures, assets, or bundled resources of the App (<code>APK</code>/<code>AAB</code>), except to the extent expressly permitted by mandatory applicable law;</li>
+            <li>modify, patch, repackage, create derivative or "cracked/modded" builds of the App, or redistribute the App through unofficial channels;</li>
+            <li>bypass, disable, spoof, or tamper with Google Play Billing checks, subscription tier entitlements (Plus, Premium, Premium Lifetime, Max), advertising integrations, version checks, or security controls;</li>
+            <li>abuse online features of the App, including sending automated/scripted requests, scraping, spamming, or creating excessive load on third-party APIs or update endpoints;</li>
+            <li>remove, obscure, or alter any copyright notices, logos, or trademarks of EvenAudio or Evenyou Studio;</li>
+            <li>use the App for any unlawful purpose or in violation of third-party rights.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="en-sec-4">
+          <h2 class="policy-section-title"><span class="policy-section-num">4.</span> User Content, Local Files & Backups</h2>
+          <p>
+            <strong>4.1.</strong> All audio files, artwork, playlists, and custom lyrics files (<code>.lrc</code>, <code>.ttml</code>, <code>.txt</code>) you import remain stored locally on your device.
+          </p>
+          <p>
+            <strong>4.2.</strong> You are solely responsible for ensuring that you have the legal right to store, play, edit, and use your audio files, images, and lyrics, and that they do not infringe third-party intellectual property rights.
+          </p>
+          <p>
+            <strong>4.3. System File Editing:</strong> The App provides optional tools to edit ID3 tags, artwork, and rename files. If you enable system file modification, you acknowledge that edits apply directly to files on your device storage. We strongly recommend keeping regular backups (such as <code>.zip</code> exports) of your important audio files.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-5">
+          <h2 class="policy-section-title"><span class="policy-section-num">5.</span> Third-Party Online Services (Lyrics & Metadata)</h2>
+          <p>
+            <strong>5.1.</strong> At your request, the App may query public third-party APIs to retrieve song lyrics (such as LrcLib, lyrics.ovh) or metadata/genres (such as iTunes Search API, MusicBrainz), sending only track metadata (such as song title and artist).
+          </p>
+          <p>
+            <strong>5.2.</strong> Evenyou Studio does not own, host, verify, or sell third-party lyrics and makes no guarantees regarding their availability, accuracy, completeness, or uninterrupted operation.
+          </p>
+          <p>
+            <strong>5.3.</strong> Paid plans pay strictly for software features and visual tools within the App, not for third-party lyrics databases.
+          </p>
+          <p>
+            <strong>5.4.</strong> Copyright owners who believe any content referenced by the App infringes their rights may contact us at <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a> for prompt review.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-6">
+          <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Plans, Subscriptions, Lifetime Purchase & Advertising</h2>
+          <p>
+            <strong>6.1.</strong> The base tier (Free) is available at no cost and may display advertisements from third-party networks (including Google AdMob) in accordance with Google Play policies.
+          </p>
+          <p>
+            <strong>6.2.</strong> Additional features are offered through paid plans (Plus, Premium, Max as auto-renewing subscriptions, and Premium Lifetime as a one-time purchase).
+          </p>
+          <p>
+            <strong>6.3. Billing & Auto-Renewal:</strong> All purchases are processed exclusively through Google Play Billing. Subscriptions renew automatically at the end of each billing cycle unless canceled in your Google Play subscription settings at least 24 hours before renewal.
+          </p>
+          <p>
+            <strong>6.4. Cancellation & Refunds:</strong> Subscriptions, cancellations, and refund requests are managed through Google Play in accordance with <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play's refund policies</a>. Uninstalling the App does not automatically cancel an active subscription.
+          </p>
+          <p>
+            <strong>6.5. Meaning of "Lifetime":</strong> Premium Lifetime grants access to Premium tier features for the active commercial lifetime and official support period of EvenAudio without recurring fees. It does not guarantee indefinite availability of third-party online services and does not automatically include separate future products or distinct tiers (such as Max) unless explicitly stated.
+          </p>
+          <p>
+            <strong>6.6. Changes to Pricing & Features:</strong> We may update plan pricing or feature sets in future releases. Price changes for existing subscribers take effect only with advance notice and consent as required by Google Play.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-7">
+          <h2 class="policy-section-title"><span class="policy-section-num">7.</span> Experimental (Beta) Features, Testing Builds & Mandatory Updates</h2>
+          <p>
+            <strong>7.1.</strong> Features labeled <code>BETA</code> (including hybrid letter-by-letter / syllable lyrics synchronization) are experimental. They may exhibit timing inaccuracies on certain files and may be modified, refined, or discontinued without prior notice.
+          </p>
+          <p>
+            <strong>7.2.</strong> Pre-release or closed-testing builds may expire upon completion of testing or when a critical update is released on Google Play, while preserving your ability to export your library backup (<code>.zip</code>).
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-8">
+          <h2 class="policy-section-title"><span class="policy-section-num">8.</span> Intellectual Property</h2>
+          <p>
+            <strong>8.1.</strong> All rights, title, and interest in and to the App—including code, UI/UX design, animations, bundled demo audio, and the EvenAudio and Evenyou names and logos—belong exclusively to Evenyou Studio.
+          </p>
+          <p>
+            <strong>8.2.</strong> Third-party product names and trademarks (such as Android, Google Play, Google AdMob) belong to their respective owners and are referenced solely for descriptive purposes without affiliation or endorsement.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-9">
+          <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Disclaimer of Warranties ("AS IS") & Limitation of Liability</h2>
+          <p>
+            <strong>9.1.</strong> The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, uninterrupted operation, or compatibility with every Android device, OS version, audio format, or system equalizer.
+          </p>
+          <p>
+            <strong>9.2.</strong> To the maximum extent permitted by law, Evenyou Studio shall not be liable for:
+          </p>
+          <ul>
+            <li>any loss or corruption of local device files;</li>
+            <li>outages of third-party APIs;</li>
+            <li>any indirect, incidental, special, consequential, or punitive damages arising out of your use of or inability to use the App.</li>
+          </ul>
+          <p>
+            <strong>9.3.</strong> In all events, Evenyou Studio's total aggregate liability for any claim arising out of or relating to the App shall not exceed the amount you actually paid for the App or subscriptions during the 12 months preceding the claim (or $0 if you used the Free tier).
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-10">
+          <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Termination & Changes to These Terms</h2>
+          <p>
+            <strong>10.1.</strong> We reserve the right to restrict or terminate access to the App or specific features if you violate these Terms (including distributing modded builds, bypassing billing, or abusing APIs).
+          </p>
+          <p>
+            <strong>10.2.</strong> We may revise these Terms from time to time. The latest version will always be published at <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a> with an updated Effective Date. Continued use of the App after updates take effect constitutes acceptance of the revised Terms.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-11">
+          <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Governing Law & Contact Information</h2>
+          <p>
+            <strong>11.1.</strong> These Terms are governed by the laws of the Republic of Kazakhstan, without affecting any mandatory consumer protection rights applicable in your country of residence.
+          </p>
+          <p>
+            <strong>11.2.</strong> For support, inquiries, or legal notices, please contact:
+          </p>
+          <div class="policy-contact-card">
+            <div class="contact-line">
+              <strong>Developer:</strong>
+              <span>Evenyou Studio</span>
+            </div>
+            <div class="contact-line">
+              <strong>Website:</strong>
+              <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>
+            </div>
+            <div class="contact-line">
+              <strong>Email:</strong>
+              <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="policy-related-bar">
+          <span class="policy-related-label">Related legal document for EvenAudio</span>
+          <a href="EvenAudioPrivacyPolicy.html" class="policy-related-btn">
+            <span>Privacy Policy</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ==========================================================================
+       ПОДВАЛ САЙТА (FOOTER)
+       ========================================================================== -->
+  <footer>
+    <p class="footer-legal"
+       data-en="Evenyou Studio, the Evenyou logo, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania, and BrainRot Jumper are trademarks and project titles of Evenyou Studio. Apple, the Apple logo (), Mac, macOS, and iOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Windows is a trademark of the Microsoft group of companies. Android is a trademark of Google LLC. All other trademarks and brand names are the property of their respective owners. Evenyou Studio is not affiliated with, sponsored, or endorsed by Apple Inc., Microsoft Corporation, or Google LLC."
+       data-ru="Evenyou Studio, логотип Evenyou, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania и BrainRot Jumper являются товарными знаками и названиями проектов Evenyou Studio. Apple, логотип Apple (), Mac, macOS и iOS являются товарными знаками компании Apple Inc., зарегистрированными в США и других странах и регионах. Windows является товарным знаком корпорации Microsoft. Android является товарным знаком компании Google LLC. Все прочие товарные знаки и названия принадлежат их соответствующим владельцам. Evenyou Studio не связана с Apple Inc., Microsoft Corporation и Google LLC, не спонсируется и не одобрена ими.">
+      Evenyou Studio, логотип Evenyou, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania и BrainRot Jumper являются товарными знаками и названиями проектов Evenyou Studio. Apple, логотип Apple (), Mac, macOS и iOS являются товарными знаками компании Apple Inc., зарегистрированными в США и других странах и регионах. Windows является товарным знаком корпорации Microsoft. Android является товарным знаком компании Google LLC. Все прочие товарные знаки и названия принадлежат их соответствующим владельцам. Evenyou Studio не связана с Apple Inc., Microsoft Corporation и Google LLC, не спонсируется и не одобрена ими.
+    </p>
+    <div class="footer-bottom">
+      <div class="footer-logo"><img src="logo.png" alt="Evenyou Studio"></div>
+      <div class="footer-meta">
+        <p class="footer-copy"
+           data-en="© 2026 Evenyou Studio · All rights reserved."
+           data-ru="© 2026 Evenyou Studio · Все права защищены.">
+          © 2026 Evenyou Studio · Все права защищены.
+        </p>
+        <p class="footer-privacy"
+           data-en="EvenAudio Terms of Use"
+           data-ru="Условия использования EvenAudio">
+          Условия использования EvenAudio
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================================
+       СКРИПТЫ: ПЕРЕКЛЮЧЕНИЕ ТЕМЫ И ЯЗЫКА
+       ========================================================================== -->
+  <script>
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      if (moon && sun) {
+        moon.style.display = theme === 'dark' ? 'none' : 'block';
+        sun.style.display = theme === 'dark' ? 'block' : 'none';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('evenyou-theme', next);
+      } catch (e) {}
+      applyTheme(next);
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('evenyou-theme');
+      } catch (e) {}
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      }
+    })();
+
+    function setPolicyLang(lang) {
+      const isRu = lang === 'ru';
+      const ruContent = document.getElementById('content-ru');
+      const enContent = document.getElementById('content-en');
+      const btnRu = document.getElementById('btn-lang-ru');
+      const btnEn = document.getElementById('btn-lang-en');
+
+      ruContent.classList.toggle('active', isRu);
+      enContent.classList.toggle('active', !isRu);
+      btnRu.classList.toggle('active', isRu);
+      btnEn.classList.toggle('active', !isRu);
+
+      document.documentElement.setAttribute('lang', isRu ? 'ru' : 'en');
+      document.title = isRu
+        ? 'Условия использования EvenAudio · Evenyou Studio'
+        : 'EvenAudio Terms of Use · Evenyou Studio';
+
+      document.querySelectorAll('[data-' + (isRu ? 'ru' : 'en') + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + (isRu ? 'ru' : 'en'));
+      });
+
+      try {
+        localStorage.setItem('evenyou-lang', isRu ? 'ru' : 'en');
+      } catch (e) {}
+    }
+
+    (function initLang() {
+      let lang = null;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        if (qLang === 'ru' || qLang === 'en') lang = qLang;
+      } catch (e) {}
+
+      if (!lang) {
+        try {
+          const saved = localStorage.getItem('evenyou-lang');
+          if (saved === 'ru' || saved === 'en') lang = saved;
+        } catch (e) {}
+      }
+
+      if (!lang) {
+        const navLang = (navigator.language || '').toLowerCase();
+        lang = navLang.startsWith('ru') ? 'ru' : 'en';
+      }
+
+      setPolicyLang(lang);
+    })();
+  </script>
+</body>
+</html>

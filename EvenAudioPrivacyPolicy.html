@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvenAudio Privacy Policy · Evenyou Studio</title>
+
+  <!-- Иконка вкладки браузера (Favicon) -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Локальный шрифт Inter (GDPR-совместимо) -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <!-- Базовые стили сайта Evenyou Studio -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ==========================================================================
+       СТИЛИ СТРАНИЦЫ ЮРИДИЧЕСКОГО ДОКУМЕНТА EVENAUDIO
+       ========================================================================== */
+    :root {
+      --doc-radius: 18px;
+      --doc-card-bg: var(--box-bg);
+    }
+
+    .policy-page {
+      padding-top: 6rem;
+      padding-bottom: 5rem;
+    }
+
+    .policy-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Верхняя строка: назад на сайт + переключатель документов */
+    .policy-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .policy-nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
+    }
+
+    .policy-nav-back:hover {
+      opacity: 0.75;
+    }
+
+    .doc-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 3px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 980px;
+    }
+
+    .doc-switcher a {
+      padding: 0.38rem 0.9rem;
+      border-radius: 980px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--mid);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .doc-switcher a:hover {
+      color: var(--fg);
+    }
+
+    .doc-switcher a.active {
+      background: var(--fg);
+      color: var(--btn-primary-fg);
+    }
+
+    /* Шапка документа */
+    .policy-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .policy-app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #211638, #0e0a1a);
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .policy-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .policy-app-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.25;
+    }
+
+    .policy-app-sub {
+      font-size: 0.8rem;
+      color: var(--mid);
+      margin-top: 0.1rem;
+    }
+
+    .policy-app-sub code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--mid);
+    }
+
+    .policy-title {
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 1rem;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.75rem;
+      font-size: 0.85rem;
+      color: var(--mid);
+    }
+
+    .policy-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .policy-meta strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .policy-meta a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .policy-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Оглавление (Table of Contents — намеренно <div>, а не <nav>, чтобы не конфликтовать с фиксированной шапкой) */
+    .policy-toc {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--doc-radius);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .policy-toc-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      margin-bottom: 0.9rem;
+    }
+
+    .policy-toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem;
+    }
+
+    .policy-toc-list a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      line-height: 1.45;
+    }
+
+    .policy-toc-list a:hover {
+      color: var(--blue);
+    }
+
+    .policy-toc-list .toc-num {
+      color: var(--mid);
+      font-size: 0.78rem;
+      font-weight: 500;
+      min-width: 1.35rem;
+    }
+
+    /* Основные секции документа */
+    .policy-section {
+      margin-bottom: 2.6rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .policy-section-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .policy-section-num {
+      color: var(--blue);
+      font-size: 1.05rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .policy-section p {
+      font-size: 0.93rem;
+      line-height: 1.72;
+      color: var(--fg);
+      margin-bottom: 0.95rem;
+      font-weight: 400;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 0.75rem 0 1.15rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .policy-section li {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--fg);
+    }
+
+    .policy-section a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .policy-section a:hover {
+      text-decoration: underline;
+    }
+
+    .policy-section code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 0.1em 0.42em;
+      border-radius: 6px;
+      color: var(--fg);
+    }
+
+    /* Карточка контактов */
+    .policy-contact-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--doc-radius);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .policy-contact-card .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--fg);
+    }
+
+    .policy-contact-card .contact-line strong {
+      min-width: 120px;
+      color: var(--mid);
+      font-weight: 500;
+    }
+
+    /* Связанный документ внизу страницы */
+    .policy-related-bar {
+      margin-top: 3rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .policy-related-label {
+      font-size: 0.86rem;
+      color: var(--mid);
+    }
+
+    .policy-related-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 980px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .policy-related-btn:hover {
+      background: var(--source-hover-bg);
+      border-color: var(--source-hover-border);
+    }
+
+    /* Переключатель языков страницы */
+    .lang-content {
+      display: none;
+    }
+
+    .lang-content.active {
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .policy-page {
+        padding-top: 5.25rem;
+      }
+      .policy-wrapper {
+        padding: 0 1.15rem;
+      }
+      .policy-toc-list {
+        grid-template-columns: 1fr;
+      }
+      .policy-contact-card .contact-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+      .policy-contact-card .contact-line strong {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (NAV)
+       ========================================================================== -->
+  <nav>
+    <div class="nav-left">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img class="nav-logo-img" src="logo.png" alt="Evenyou Studio">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-en="Main Site" data-ru="На сайт">Main Site</a></li>
+        <li><a href="EvenAudioPrivacyPolicy.html" style="opacity:1; font-weight:500;" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a></li>
+        <li><a href="EvenAudioTermsOfUse.html" data-en="Terms of Use" data-ru="Условия использования">Terms of Use</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Переключатель темы (Светлая / Тёмная) -->
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- Переключатель языка EN / RU -->
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-lang-en" onclick="setPolicyLang('en')">EN</button>
+        <button class="lang-btn" id="btn-lang-ru" onclick="setPolicyLang('ru')">RU</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================================
+       ОСНОВНОЕ СОДЕРЖИМОЕ ДОКУМЕНТА
+       ========================================================================== -->
+  <main class="policy-page">
+    <div class="policy-wrapper">
+
+      <div class="policy-top-bar">
+        <a href="index.html#software" class="policy-nav-back">
+          <span aria-hidden="true">←</span>
+          <span data-en="Back to Evenyou Studio" data-ru="Назад на сайт Evenyou Studio">Back to Evenyou Studio</span>
+        </a>
+
+        <div class="doc-switcher" aria-label="EvenAudio Legal Documents">
+          <a href="EvenAudioPrivacyPolicy.html" class="active" data-en="Privacy Policy" data-ru="Политика конфиденциальности">Privacy Policy</a>
+          <a href="EvenAudioTermsOfUse.html" data-en="Terms of Use" data-ru="Условия использования">Terms of Use</a>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════════
+           АНГЛИЙСКАЯ ВЕРСИЯ ДОКУМЕНТА (EN)
+           ═════════════════════════════════════════════════════════════════════ -->
+      <div id="content-en" class="lang-content active">
+
+        <header class="policy-header">
+          <div class="policy-app-badge">
+            <div class="policy-app-icon">
+              <img src="EvenAudio/logo.jpg" alt="EvenAudio">
+            </div>
+            <div>
+              <div class="policy-app-title">EvenAudio</div>
+              <div class="policy-app-sub">Package ID: <code>com.EvenyouStudio.EvenAudio</code></div>
+            </div>
+          </div>
+          <h1 class="policy-title">EvenAudio Privacy Policy</h1>
+          <div class="policy-meta">
+            <span><strong>Effective date:</strong> October 27, 2026</span>
+            <span><strong>Developer:</strong> Evenyou Studio ("we," "us," "our")</span>
+            <span><strong>App:</strong> EvenAudio (package ID: com.EvenyouStudio.EvenAudio)</span>
+            <span><strong>Contact:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
+          </div>
+        </header>
+
+        <div class="policy-toc" role="navigation" aria-label="Table of Contents">
+          <div class="policy-toc-title">Contents</div>
+          <ul class="policy-toc-list">
+            <li><a href="#en-sec-1"><span class="toc-num">1.</span> General Provisions</a></li>
+            <li><a href="#en-sec-2"><span class="toc-num">2.</span> Data We Do Not Collect</a></li>
+            <li><a href="#en-sec-3"><span class="toc-num">3.</span> Data Stored on Your Device</a></li>
+            <li><a href="#en-sec-4"><span class="toc-num">4.</span> Device Permissions</a></li>
+            <li><a href="#en-sec-5"><span class="toc-num">5.</span> Third-Party Services</a></li>
+            <li><a href="#en-sec-6"><span class="toc-num">6.</span> Advertising and Your Choices</a></li>
+            <li><a href="#en-sec-7"><span class="toc-num">7.</span> Data Retention and Deletion</a></li>
+            <li><a href="#en-sec-8"><span class="toc-num">8.</span> Security</a></li>
+            <li><a href="#en-sec-9"><span class="toc-num">9.</span> Cross-Border Data Transfers</a></li>
+            <li><a href="#en-sec-10"><span class="toc-num">10.</span> Your Rights</a></li>
+            <li><a href="#en-sec-11"><span class="toc-num">11.</span> Children's Privacy</a></li>
+            <li><a href="#en-sec-12"><span class="toc-num">12.</span> Changes to This Policy</a></li>
+            <li><a href="#en-sec-13"><span class="toc-num">13.</span> Contact</a></li>
+          </ul>
+        </div>
+
+        <section class="policy-section" id="en-sec-1">
+          <h2 class="policy-section-title"><span class="policy-section-num">1.</span> General Provisions</h2>
+          <p>
+            This Privacy Policy explains what data the EvenAudio mobile application (the "App") processes, why it is needed, and what controls you have. By installing and using the App, you confirm that you have read this Policy.
+          </p>
+          <p>
+            EvenAudio is a local audio player. You do not need to create an account to use it, and we do not operate our own servers that store user data.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-2">
+          <h2 class="policy-section-title"><span class="policy-section-num">2.</span> Data We Do Not Collect</h2>
+          <p>
+            We do not collect, store on our servers, or sell your name, email address, phone number, precise location, contacts, or your audio files and their contents. Audio files are never uploaded from your device to our servers or to any external servers.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-3">
+          <h2 class="policy-section-title"><span class="policy-section-num">3.</span> Data Stored on Your Device</h2>
+          <p>
+            The following data is created and stored only locally, in the App's isolated storage: created playlists, playback history, favorites, equalizer and interface settings, the lyrics cache, and the covers you have selected. The developer has no access to this data. You can delete it at any time by clearing the App's data in Android settings or by uninstalling the App.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-4">
+          <h2 class="policy-section-title"><span class="policy-section-num">4.</span> Device Permissions</h2>
+          <p>
+            The App may request the following permissions. Each is used only for the purpose described:
+          </p>
+          <ul>
+            <li><strong>Access to audio files and the media library</strong> (<code>READ_MEDIA_AUDIO</code> on Android 13 and above, <code>READ_EXTERNAL_STORAGE</code> on earlier versions): to find, read, and play music on your device and to display metadata (track title, artist, album cover).</li>
+            <li><strong>Access to images / file picker:</strong> only when you yourself choose or change an album or playlist cover from the gallery. The selected image is used only within the App.</li>
+            <li><strong>Network access</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): to download song lyrics, display ads, and process in-app purchases.</li>
+            <li><strong>Notifications and foreground service</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>): for background playback and the player controls in the notification shade and on the lock screen.</li>
+            <li><strong>Preventing sleep mode and vibration</strong> (<code>WAKE_LOCK</code>, <code>VIBRATE</code>): so that playback is not interrupted when the screen is off, and for haptic feedback in the interface.</li>
+          </ul>
+          <p>
+            You can revoke any permission in Android settings; the corresponding features may then stop working.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-5">
+          <h2 class="policy-section-title"><span class="policy-section-num">5.</span> Third-Party Services</h2>
+          <p>
+            Some App features work through third-party services. They process data under their own privacy policies, for which we are not responsible.
+          </p>
+          <ul>
+            <li><strong>Google AdMob (advertising).</strong> The App may display ads using the Google Mobile Ads SDK. Google may automatically receive and process the device's advertising identifier (Android Advertising ID), IP address, ad interaction data, diagnostic data, and basic device information, in order to serve ads, measure their effectiveness, prevent fraud, and (with your consent, where required) personalize ads. For more information, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner apps</a>.</li>
+            <li><strong>LrcLib (song lyrics).</strong> To look up song lyrics, the App sends the track title and artist name (sometimes also the album name and track duration) to the public LrcLib API. We do not transmit any other user identifiers; however, as with any network request, the service technically receives the device's IP address. For more information, see <a href="https://lrclib.net/docs" target="_blank" rel="noopener noreferrer">LrcLib's privacy policy</a>.</li>
+            <li><strong>Payment services (Google Play Billing, RuStore).</strong> Purchases, subscriptions, and ad removal are processed by the app store. We do not receive or store your bank card details or payment credentials; we may receive only confirmation that a purchase was made, which is needed to enable paid features.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="en-sec-6">
+          <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Advertising and Your Choices</h2>
+          <p>
+            You can limit ad profiling and manage your advertising identifier in Android settings (<em>Settings → Google → Ads</em>): turn off ad personalization or reset/delete the advertising identifier. If you are in the European Economic Area, the United Kingdom, or another jurisdiction where consent is required, the App requests it before showing personalized ads, and you can change your decision in the App's settings. You can also turn off ads entirely through a paid option, if it is available in the App.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-7">
+          <h2 class="policy-section-title"><span class="policy-section-num">7.</span> Data Retention and Deletion</h2>
+          <p>
+            We do not store your personal data on our servers. Local data is stored on your device until you delete it or uninstall the App. Data processed by third-party services (Section 5) is retained by them in accordance with their policies.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-8">
+          <h2 class="policy-section-title"><span class="policy-section-num">8.</span> Security</h2>
+          <p>
+            We strive to minimize data processing: the App's core functionality runs on the device, and network requests are made over a secure connection (HTTPS) where the service supports it. No method of data transmission or storage can be completely secure, so we cannot guarantee absolute protection.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-9">
+          <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Cross-Border Data Transfers</h2>
+          <p>
+            Third-party services (Google, LrcLib, and app stores) may process data on servers in other countries. By using the App, you understand that such processing is carried out by these services under their own rules.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-10">
+          <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Your Rights</h2>
+          <p>
+            Depending on your country (for example, the Republic of Kazakhstan, the EU, the United Kingdom, or Russia), you may have the right to learn what data about you is being processed, to request its correction or deletion, to withdraw consent, and to file a complaint with a supervisory authority. Because we do not store your personal data on our servers, you can carry out most of these actions yourself in your device and App settings. For any other matters, write to us at <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, and we will respond within a reasonable time.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-11">
+          <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Children's Privacy</h2>
+          <p>
+            The App is not intended for children under 13 (or under the age of digital consent in your country), and we knowingly do not collect their personal data. If you believe a child has provided us with personal information, please contact us and we will take the necessary steps.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-12">
+          <h2 class="policy-section-title"><span class="policy-section-num">12.</span> Changes to This Policy</h2>
+          <p>
+            We may update this Policy. The current version is always available at the link to this page, and the effective date is shown at the beginning of the document. In the event of material changes, we will indicate this in the App's description or within the App itself.
+          </p>
+        </section>
+
+        <section class="policy-section" id="en-sec-13">
+          <h2 class="policy-section-title"><span class="policy-section-num">13.</span> Contact</h2>
+          <p>
+            For any questions about privacy and the operation of EvenAudio:
+          </p>
+          <div class="policy-contact-card">
+            <div class="contact-line">
+              <strong>Developer:</strong>
+              <span>Evenyou Studio</span>
+            </div>
+            <div class="contact-line">
+              <strong>Email:</strong>
+              <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>
+            </div>
+            <div class="contact-line">
+              <strong>Website:</strong>
+              <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="policy-related-bar">
+          <span class="policy-related-label">Related legal document for EvenAudio</span>
+          <a href="EvenAudioTermsOfUse.html" class="policy-related-btn">
+            <span>Terms of Use</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div>
+
+
+      <!-- ═════════════════════════════════════════════════════════════════════
+           РУССКАЯ ВЕРСИЯ ДОКУМЕНТА (RU)
+           ═════════════════════════════════════════════════════════════════════ -->
+      <div id="content-ru" class="lang-content">
+
+        <header class="policy-header">
+          <div class="policy-app-badge">
+            <div class="policy-app-icon">
+              <img src="EvenAudio/logo.jpg" alt="EvenAudio">
+            </div>
+            <div>
+              <div class="policy-app-title">EvenAudio</div>
+              <div class="policy-app-sub">ID пакета: <code>com.EvenyouStudio.EvenAudio</code></div>
+            </div>
+          </div>
+          <h1 class="policy-title">Политика конфиденциальности EvenAudio</h1>
+          <div class="policy-meta">
+            <span><strong>Дата вступления в силу:</strong> 27 октября 2026 г.</span>
+            <span><strong>Разработчик:</strong> Evenyou Studio («мы», «нас», «наш»)</span>
+            <span><strong>Приложение:</strong> EvenAudio (ID пакета: com.EvenyouStudio.EvenAudio)</span>
+            <span><strong>Контакт:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
+          </div>
+        </header>
+
+        <div class="policy-toc" role="navigation" aria-label="Оглавление">
+          <div class="policy-toc-title">Содержание</div>
+          <ul class="policy-toc-list">
+            <li><a href="#ru-sec-1"><span class="toc-num">1.</span> Общие положения</a></li>
+            <li><a href="#ru-sec-2"><span class="toc-num">2.</span> Какие данные мы не собираем</a></li>
+            <li><a href="#ru-sec-3"><span class="toc-num">3.</span> Данные, хранящиеся на вашем устройстве</a></li>
+            <li><a href="#ru-sec-4"><span class="toc-num">4.</span> Разрешения устройства</a></li>
+            <li><a href="#ru-sec-5"><span class="toc-num">5.</span> Сторонние сервисы</a></li>
+            <li><a href="#ru-sec-6"><span class="toc-num">6.</span> Реклама и ваш выбор</a></li>
+            <li><a href="#ru-sec-7"><span class="toc-num">7.</span> Хранение и удаление данных</a></li>
+            <li><a href="#ru-sec-8"><span class="toc-num">8.</span> Безопасность</a></li>
+            <li><a href="#ru-sec-9"><span class="toc-num">9.</span> Трансграничная передача данных</a></li>
+            <li><a href="#ru-sec-10"><span class="toc-num">10.</span> Ваши права</a></li>
+            <li><a href="#ru-sec-11"><span class="toc-num">11.</span> Конфиденциальность детей</a></li>
+            <li><a href="#ru-sec-12"><span class="toc-num">12.</span> Изменения настоящей Политики</a></li>
+            <li><a href="#ru-sec-13"><span class="toc-num">13.</span> Контакты</a></li>
+          </ul>
+        </div>
+
+        <section class="policy-section" id="ru-sec-1">
+          <h2 class="policy-section-title"><span class="policy-section-num">1.</span> Общие положения</h2>
+          <p>
+            Настоящая Политика конфиденциальности объясняет, какие данные обрабатывает мобильное приложение EvenAudio («Приложение»), зачем они нужны и какие возможности управления у вас есть. Устанавливая и используя Приложение, вы подтверждаете, что ознакомились с настоящей Политикой.
+          </p>
+          <p>
+            EvenAudio — это локальный аудиоплеер. Для его использования не требуется создавать аккаунт, и мы не используем собственные серверы для хранения пользовательских данных.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-2">
+          <h2 class="policy-section-title"><span class="policy-section-num">2.</span> Какие данные мы не собираем</h2>
+          <p>
+            Мы не собираем, не храним на своих серверах и не продаём ваше имя, адрес электронной почты, номер телефона, точное местоположение, контакты, а также ваши аудиофайлы и их содержимое. Аудиофайлы никогда не загружаются с вашего устройства на наши или какие-либо внешние серверы.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-3">
+          <h2 class="policy-section-title"><span class="policy-section-num">3.</span> Данные, хранящиеся на вашем устройстве</h2>
+          <p>
+            Следующие данные создаются и хранятся только локально, в изолированном хранилище Приложения: созданные плейлисты, история воспроизведения, избранное, настройки эквалайзера и интерфейса, кэш текстов песен и выбранные вами обложки. У разработчика нет доступа к этим данным. Вы можете удалить их в любой момент, очистив данные Приложения в настройках Android или удалив Приложение.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-4">
+          <h2 class="policy-section-title"><span class="policy-section-num">4.</span> Разрешения устройства</h2>
+          <p>
+            Приложение может запрашивать следующие разрешения. Каждое из них используется исключительно для описанной цели:
+          </p>
+          <ul>
+            <li><strong>Доступ к аудиофайлам и медиатеке</strong> (<code>READ_MEDIA_AUDIO</code> на Android 13 и выше, <code>READ_EXTERNAL_STORAGE</code> на более ранних версиях): для поиска, чтения и воспроизведения музыки на вашем устройстве, а также отображения метаданных (название трека, исполнитель, обложка альбома).</li>
+            <li><strong>Доступ к изображениям / выбору файлов:</strong> только когда вы сами выбираете или меняете обложку альбома или плейлиста из галереи. Выбранное изображение используется только внутри Приложения.</li>
+            <li><strong>Доступ к сети</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): для загрузки текстов песен, показа рекламы и обработки встроенных покупок.</li>
+            <li><strong>Уведомления и фоновый сервис</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>): для фонового воспроизведения и элементов управления плеером в шторке уведомлений и на экране блокировки.</li>
+            <li><strong>Предотвращение перехода в спящий режим и вибрация</strong> (<code>WAKE_LOCK</code>, <code>VIBRATE</code>): чтобы воспроизведение не прерывалось при выключенном экране, а также для тактильной отдачи в интерфейсе.</li>
+          </ul>
+          <p>
+            Вы можете отозвать любое разрешение в настройках Android; при этом соответствующие функции могут перестать работать.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-5">
+          <h2 class="policy-section-title"><span class="policy-section-num">5.</span> Сторонние сервисы</h2>
+          <p>
+            Некоторые функции Приложения работают через сторонние сервисы. Они обрабатывают данные в соответствии со своими политиками конфиденциальности, за которые мы не несём ответственности.
+          </p>
+          <ul>
+            <li><strong>Google AdMob (реклама).</strong> Приложение может отображать рекламу с помощью Google Mobile Ads SDK. Google может автоматически получать и обрабатывать рекламный идентификатор устройства (Android Advertising ID), IP-адрес, данные о взаимодействии с рекламой, диагностические данные и базовую информацию об устройстве для показа рекламы, оценки её эффективности, предотвращения мошенничества и (с вашего согласия, если это требуется) персонализации рекламы. Подробнее см. в <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Политике конфиденциальности Google</a> и в справке о том, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">как Google использует данные партнёрских приложений</a>.</li>
+            <li><strong>LrcLib (тексты песен).</strong> Для поиска текстов песен Приложение отправляет название трека и имя исполнителя (иногда также название альбома и длительность трека) в публичный API LrcLib. Мы не передаём никакие другие идентификаторы пользователя; однако, как и при любом сетевом запросе, сервис технически получает IP-адрес устройства. Подробнее см. <a href="https://lrclib.net/docs" target="_blank" rel="noopener noreferrer">документацию и политику LrcLib</a>.</li>
+            <li><strong>Платёжные сервисы (Google Play Billing, RuStore).</strong> Покупки, подписки и отключение рекламы обрабатываются магазином приложений. Мы не получаем и не храним данные вашей банковской карты или платёжные реквизиты; нам может передаваться только подтверждение совершённой покупки, необходимое для активации платных функций.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section" id="ru-sec-6">
+          <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Реклама и ваш выбор</h2>
+          <p>
+            Вы можете ограничить рекламное профилирование и управлять рекламным идентификатором в настройках Android (<em>Настройки → Google → Реклама</em>): отключить персонализацию рекламы либо сбросить/удалить рекламный идентификатор. Если вы находитесь в Европейской экономической зоне, Великобритании или другой юрисдикции, где требуется согласие, Приложение запрашивает его перед показом персонализированной рекламы, и вы можете изменить своё решение в настройках Приложения. Вы также можете полностью отключить рекламу с помощью платной опции, если она доступна в Приложении.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-7">
+          <h2 class="policy-section-title"><span class="policy-section-num">7.</span> Хранение и удаление данных</h2>
+          <p>
+            Мы не храним ваши персональные данные на своих серверах. Локальные данные хранятся на вашем устройстве до тех пор, пока вы не удалите их или не удалите Приложение. Данные, обрабатываемые сторонними сервисами (раздел 5), хранятся ими в соответствии с их политиками.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-8">
+          <h2 class="policy-section-title"><span class="policy-section-num">8.</span> Безопасность</h2>
+          <p>
+            Мы стремимся минимизировать обработку данных: основная функциональность Приложения работает на устройстве, а сетевые запросы выполняются по защищённому соединению (HTTPS) везде, где это поддерживается сервисом. Ни один способ передачи или хранения данных не может быть полностью безопасным, поэтому мы не можем гарантировать абсолютную защиту.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-9">
+          <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Трансграничная передача данных</h2>
+          <p>
+            Сторонние сервисы (Google, LrcLib и магазины приложений) могут обрабатывать данные на серверах в других странах. Используя Приложение, вы понимаете, что такая обработка осуществляется этими сервисами по их собственным правилам.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-10">
+          <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Ваши права</h2>
+          <p>
+            В зависимости от вашей страны (например, Республика Казахстан, ЕС, Великобритания или Россия), вы можете иметь право узнать, какие данные о вас обрабатываются, запросить их исправление или удаление, отозвать согласие, а также подать жалобу в надзорный орган. Поскольку мы не храним ваши персональные данные на своих серверах, большинство этих действий вы можете выполнить самостоятельно в настройках устройства и Приложения. По всем остальным вопросам пишите нам на <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, и мы ответим в разумный срок.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-11">
+          <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Конфиденциальность детей</h2>
+          <p>
+            Приложение не предназначено для детей младше 13 лет (или младше возраста цифрового согласия в вашей стране), и мы сознательно не собираем их персональные данные. Если вы считаете, что ребёнок предоставил нам персональную информацию, пожалуйста, свяжитесь с нами, и мы примем необходимые меры.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-12">
+          <h2 class="policy-section-title"><span class="policy-section-num">12.</span> Изменения настоящей Политики</h2>
+          <p>
+            Мы можем обновлять настоящую Политику. Актуальная версия всегда доступна по ссылке на эту страницу, а дата вступления в силу указана в начале документа. В случае существенных изменений мы сообщим об этом в описании Приложения или внутри самого Приложения.
+          </p>
+        </section>
+
+        <section class="policy-section" id="ru-sec-13">
+          <h2 class="policy-section-title"><span class="policy-section-num">13.</span> Контакты</h2>
+          <p>
+            По всем вопросам, связанным с конфиденциальностью и работой EvenAudio:
+          </p>
+          <div class="policy-contact-card">
+            <div class="contact-line">
+              <strong>Разработчик:</strong>
+              <span>Evenyou Studio</span>
+            </div>
+            <div class="contact-line">
+              <strong>Email:</strong>
+              <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>
+            </div>
+            <div class="contact-line">
+              <strong>Сайт:</strong>
+              <a href="https://evenyou.github.io" target="_blank" rel="noopener noreferrer">https://evenyou.github.io</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="policy-related-bar">
+          <span class="policy-related-label">Связанный правовой документ EvenAudio</span>
+          <a href="EvenAudioTermsOfUse.html" class="policy-related-btn">
+            <span>Условия использования</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ==========================================================================
+       ПОДВАЛ САЙТА (FOOTER)
+       ========================================================================== -->
+  <footer>
+    <p class="footer-legal"
+       data-en="Evenyou Studio, the Evenyou logo, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania, and BrainRot Jumper are trademarks and project titles of Evenyou Studio. Apple, the Apple logo (), Mac, macOS, and iOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Windows is a trademark of the Microsoft group of companies. Android is a trademark of Google LLC. All other trademarks and brand names are the property of their respective owners. Evenyou Studio is not affiliated with, sponsored, or endorsed by Apple Inc., Microsoft Corporation, or Google LLC."
+       data-ru="Evenyou Studio, логотип Evenyou, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania и BrainRot Jumper являются товарными знаками и названиями проектов Evenyou Studio. Apple, логотип Apple (), Mac, macOS и iOS являются товарными знаками компании Apple Inc., зарегистрированными в США и других странах и регионах. Windows является товарным знаком корпорации Microsoft. Android является товарным знаком компании Google LLC. Все прочие товарные знаки и названия принадлежат их соответствующим владельцам. Evenyou Studio не связана с Apple Inc., Microsoft Corporation и Google LLC, не спонсируется и не одобрена ими.">
+      Evenyou Studio, the Evenyou logo, EvenOS, EvenOS Mobile, EvenAudio, SCREEN, RagMania, and BrainRot Jumper are trademarks and project titles of Evenyou Studio. Apple, the Apple logo (), Mac, macOS, and iOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Windows is a trademark of the Microsoft group of companies. Android is a trademark of Google LLC. All other trademarks and brand names are the property of their respective owners. Evenyou Studio is not affiliated with, sponsored, or endorsed by Apple Inc., Microsoft Corporation, or Google LLC.
+    </p>
+    <div class="footer-bottom">
+      <div class="footer-logo"><img src="logo.png" alt="Evenyou Studio"></div>
+      <div class="footer-meta">
+        <p class="footer-copy"
+           data-en="© 2026 Evenyou Studio · All rights reserved."
+           data-ru="© 2026 Evenyou Studio · Все права защищены.">
+          © 2026 Evenyou Studio · All rights reserved.
+        </p>
+        <p class="footer-privacy"
+           data-en="EvenAudio Privacy Policy"
+           data-ru="Политика конфиденциальности EvenAudio">
+          EvenAudio Privacy Policy
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================================
+       СКРИПТЫ: ПЕРЕКЛЮЧЕНИЕ ТЕМЫ И ЯЗЫКА
+       ========================================================================== -->
+  <script>
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      if (moon && sun) {
+        moon.style.display = theme === 'dark' ? 'none' : 'block';
+        sun.style.display = theme === 'dark' ? 'block' : 'none';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('evenyou-theme', next);
+      } catch (e) {}
+      applyTheme(next);
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('evenyou-theme');
+      } catch (e) {}
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      }
+    })();
+
+    function setPolicyLang(lang) {
+      const isRu = lang === 'ru';
+      const ruContent = document.getElementById('content-ru');
+      const enContent = document.getElementById('content-en');
+      const btnRu = document.getElementById('btn-lang-ru');
+      const btnEn = document.getElementById('btn-lang-en');
+
+      ruContent.classList.toggle('active', isRu);
+      enContent.classList.toggle('active', !isRu);
+      btnRu.classList.toggle('active', isRu);
+      btnEn.classList.toggle('active', !isRu);
+
+      document.documentElement.setAttribute('lang', isRu ? 'ru' : 'en');
+      document.title = isRu
+        ? 'Политика конфиденциальности EvenAudio · Evenyou Studio'
+        : 'EvenAudio Privacy Policy · Evenyou Studio';
+
+      document.querySelectorAll('[data-' + (isRu ? 'ru' : 'en') + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + (isRu ? 'ru' : 'en'));
+      });
+
+      try {
+        localStorage.setItem('evenyou-lang', isRu ? 'ru' : 'en');
+      } catch (e) {}
+    }
+
+    (function initLang() {
+      let lang = null;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        if (qLang === 'ru' || qLang === 'en') lang = qLang;
+      } catch (e) {}
+
+      if (!lang) {
+        try {
+          const saved = localStorage.getItem('evenyou-lang');
+          if (saved === 'ru' || saved === 'en') lang = saved;
+        } catch (e) {}
+      }
+
+      if (!lang) {
+        const navLang = (navigator.language || '').toLowerCase();
+        lang = navLang.startsWith('ru') ? 'ru' : 'en';
+      }
+
+      setPolicyLang(lang);
+    })();
+  </script>
+</body>
+</html>
