@@ -320,7 +320,7 @@
     }
 
     .policy-contact-card .contact-line strong {
-      min-width: 120px;
+      min-width: 145px;
       color: var(--mid);
       font-weight: 500;
     }
@@ -472,8 +472,8 @@
           </div>
           <h1 class="policy-title">EvenAudio Privacy Policy</h1>
           <div class="policy-meta">
-            <span><strong>Effective date:</strong> October 27, 2026</span>
-            <span><strong>Developer:</strong> Evenyou Studio ("we," "us," "our")</span>
+            <span><strong>Effective date:</strong> [publication date]</span>
+            <span><strong>Developer:</strong> Evenyou Studio ([full name / sole proprietor], Republic of Kazakhstan)</span>
             <span><strong>App:</strong> EvenAudio (package ID: com.EvenyouStudio.EvenAudio)</span>
             <span><strong>Contact:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
           </div>
@@ -530,8 +530,9 @@
           <ul>
             <li><strong>Access to audio files and the media library</strong> (<code>READ_MEDIA_AUDIO</code> on Android 13 and above, <code>READ_EXTERNAL_STORAGE</code> on earlier versions): to find, read, and play music on your device and to display metadata (track title, artist, album cover).</li>
             <li><strong>Access to images / file picker:</strong> only when you yourself choose or change an album or playlist cover from the gallery. The selected image is used only within the App.</li>
-            <li><strong>Network access</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): to download song lyrics, display ads, and process in-app purchases.</li>
-            <li><strong>Notifications and foreground service</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>): for background playback and the player controls in the notification shade and on the lock screen.</li>
+            <li><strong>Network access</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): to download song lyrics and metadata, display ads, and process in-app purchases.</li>
+            <li><strong>Advertising ID</strong> (<code>com.google.android.gms.permission.AD_ID</code>): allows Google's advertising SDK to use the device's advertising identifier. You can reset or delete it in Android settings.</li>
+            <li><strong>Notifications and foreground service</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>): for background playback and player controls in the notification shade and on the lock screen.</li>
             <li><strong>Preventing sleep mode and vibration</strong> (<code>WAKE_LOCK</code>, <code>VIBRATE</code>): so that playback is not interrupted when the screen is off, and for haptic feedback in the interface.</li>
           </ul>
           <p>
@@ -546,8 +547,8 @@
           </p>
           <ul>
             <li><strong>Google AdMob (advertising).</strong> The App may display ads using the Google Mobile Ads SDK. Google may automatically receive and process the device's advertising identifier (Android Advertising ID), IP address, ad interaction data, diagnostic data, and basic device information, in order to serve ads, measure their effectiveness, prevent fraud, and (with your consent, where required) personalize ads. For more information, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner apps</a>.</li>
-            <li><strong>LrcLib (song lyrics).</strong> To look up song lyrics, the App sends the track title and artist name (sometimes also the album name and track duration) to the public LrcLib API. We do not transmit any other user identifiers; however, as with any network request, the service technically receives the device's IP address. For more information, see <a href="https://lrclib.net/docs" target="_blank" rel="noopener noreferrer">LrcLib's privacy policy</a>.</li>
-            <li><strong>Payment services (Google Play Billing, RuStore).</strong> Purchases, subscriptions, and ad removal are processed by the app store. We do not receive or store your bank card details or payment credentials; we may receive only confirmation that a purchase was made, which is needed to enable paid features.</li>
+            <li><strong>Lyrics and metadata services (LrcLib, lyrics.ovh, iTunes Search API, MusicBrainz).</strong> To look up song lyrics, genres, and metadata, the App sends the track title and artist name (sometimes also the album name and track duration) to these public APIs. We do not transmit any other user identifiers; however, as with any network request, the service technically receives the device's IP address. These services process data under their own policies and terms.</li>
+            <li><strong>Payment service (Google Play Billing).</strong> Purchases, subscriptions, and ad removal are processed by Google Play. We do not receive or store your bank card details or payment credentials; we may receive only confirmation that a purchase was made, which is needed to enable paid features.</li>
           </ul>
         </section>
 
@@ -555,6 +556,9 @@
           <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Advertising and Your Choices</h2>
           <p>
             You can limit ad profiling and manage your advertising identifier in Android settings (<em>Settings → Google → Ads</em>): turn off ad personalization or reset/delete the advertising identifier. If you are in the European Economic Area, the United Kingdom, or another jurisdiction where consent is required, the App requests it before showing personalized ads, and you can change your decision in the App's settings. You can also turn off ads entirely through a paid option, if it is available in the App.
+          </p>
+          <p>
+            For users in the EEA and the UK, consent is requested through a Google-certified consent management platform (CMP) before personalized ads are shown.
           </p>
         </section>
 
@@ -575,21 +579,21 @@
         <section class="policy-section" id="en-sec-9">
           <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Cross-Border Data Transfers</h2>
           <p>
-            Third-party services (Google, LrcLib, and app stores) may process data on servers in other countries. By using the App, you understand that such processing is carried out by these services under their own rules.
+            Third-party services (Google and the lyrics and metadata services) may process data on servers in other countries. By using the App, you understand that such processing is carried out by these services under their own rules.
           </p>
         </section>
 
         <section class="policy-section" id="en-sec-10">
           <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Your Rights</h2>
           <p>
-            Depending on your country (for example, the Republic of Kazakhstan, the EU, the United Kingdom, or Russia), you may have the right to learn what data about you is being processed, to request its correction or deletion, to withdraw consent, and to file a complaint with a supervisory authority. Because we do not store your personal data on our servers, you can carry out most of these actions yourself in your device and App settings. For any other matters, write to us at <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, and we will respond within a reasonable time.
+            Depending on your country (for example, the Republic of Kazakhstan, the EU, or the United Kingdom), you may have the right to learn what data about you is being processed, to request its correction or deletion, to withdraw consent, and to file a complaint with a supervisory authority. Because we do not store your personal data on our servers, you can carry out most of these actions yourself in your device and App settings. For any other matters, write to us at <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, and we will respond within a reasonable time.
           </p>
         </section>
 
         <section class="policy-section" id="en-sec-11">
           <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Children's Privacy</h2>
           <p>
-            The App is not intended for children under 13 (or under the age of digital consent in your country), and we knowingly do not collect their personal data. If you believe a child has provided us with personal information, please contact us and we will take the necessary steps.
+            The App is not intended for children under 13 (16 in the EEA, unless local law provides otherwise), and we knowingly do not collect their personal data. If you believe a child has provided us with personal information, please contact us and we will take the necessary steps.
           </p>
         </section>
 
@@ -649,8 +653,8 @@
           </div>
           <h1 class="policy-title">Политика конфиденциальности EvenAudio</h1>
           <div class="policy-meta">
-            <span><strong>Дата вступления в силу:</strong> 27 октября 2026 г.</span>
-            <span><strong>Разработчик:</strong> Evenyou Studio («мы», «нас», «наш»)</span>
+            <span><strong>Дата вступления в силу:</strong> [дата публикации] г.</span>
+            <span><strong>Разработчик:</strong> Evenyou Studio ([имя и фамилия / ИП], Республика Казахстан)</span>
             <span><strong>Приложение:</strong> EvenAudio (ID пакета: com.EvenyouStudio.EvenAudio)</span>
             <span><strong>Контакт:</strong> <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a></span>
           </div>
@@ -707,8 +711,9 @@
           <ul>
             <li><strong>Доступ к аудиофайлам и медиатеке</strong> (<code>READ_MEDIA_AUDIO</code> на Android 13 и выше, <code>READ_EXTERNAL_STORAGE</code> на более ранних версиях): для поиска, чтения и воспроизведения музыки на вашем устройстве, а также отображения метаданных (название трека, исполнитель, обложка альбома).</li>
             <li><strong>Доступ к изображениям / выбору файлов:</strong> только когда вы сами выбираете или меняете обложку альбома или плейлиста из галереи. Выбранное изображение используется только внутри Приложения.</li>
-            <li><strong>Доступ к сети</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): для загрузки текстов песен, показа рекламы и обработки встроенных покупок.</li>
-            <li><strong>Уведомления и фоновый сервис</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>): для фонового воспроизведения и элементов управления плеером в шторке уведомлений и на экране блокировки.</li>
+            <li><strong>Доступ к сети</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): для загрузки текстов песен и метаданных, показа рекламы и обработки встроенных покупок.</li>
+            <li><strong>Рекламный идентификатор</strong> (<code>com.google.android.gms.permission.AD_ID</code>): позволяет рекламному SDK Google использовать рекламный идентификатор устройства. Вы можете сбросить или удалить его в настройках Android.</li>
+            <li><strong>Уведомления и фоновый сервис</strong> (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>): для фонового воспроизведения и элементов управления плеером в шторке уведомлений и на экране блокировки.</li>
             <li><strong>Предотвращение перехода в спящий режим и вибрация</strong> (<code>WAKE_LOCK</code>, <code>VIBRATE</code>): чтобы воспроизведение не прерывалось при выключенном экране, а также для тактильной отдачи в интерфейсе.</li>
           </ul>
           <p>
@@ -723,8 +728,8 @@
           </p>
           <ul>
             <li><strong>Google AdMob (реклама).</strong> Приложение может отображать рекламу с помощью Google Mobile Ads SDK. Google может автоматически получать и обрабатывать рекламный идентификатор устройства (Android Advertising ID), IP-адрес, данные о взаимодействии с рекламой, диагностические данные и базовую информацию об устройстве для показа рекламы, оценки её эффективности, предотвращения мошенничества и (с вашего согласия, если это требуется) персонализации рекламы. Подробнее см. в <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Политике конфиденциальности Google</a> и в справке о том, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">как Google использует данные партнёрских приложений</a>.</li>
-            <li><strong>LrcLib (тексты песен).</strong> Для поиска текстов песен Приложение отправляет название трека и имя исполнителя (иногда также название альбома и длительность трека) в публичный API LrcLib. Мы не передаём никакие другие идентификаторы пользователя; однако, как и при любом сетевом запросе, сервис технически получает IP-адрес устройства. Подробнее см. <a href="https://lrclib.net/docs" target="_blank" rel="noopener noreferrer">документацию и политику LrcLib</a>.</li>
-            <li><strong>Платёжные сервисы (Google Play Billing, RuStore).</strong> Покупки, подписки и отключение рекламы обрабатываются магазином приложений. Мы не получаем и не храним данные вашей банковской карты или платёжные реквизиты; нам может передаваться только подтверждение совершённой покупки, необходимое для активации платных функций.</li>
+            <li><strong>Сервисы текстов песен и метаданных (LrcLib, lyrics.ovh, iTunes Search API, MusicBrainz).</strong> Для поиска текстов песен, жанров и метаданных Приложение отправляет в эти публичные API название трека и имя исполнителя (иногда также название альбома и длительность трека). Мы не передаём другие идентификаторы пользователя; однако, как и при любом сетевом запросе, сервис технически получает IP-адрес устройства. Эти сервисы обрабатывают данные по своим политикам и условиям.</li>
+            <li><strong>Платёжный сервис (Google Play Billing).</strong> Покупки, подписки и отключение рекламы обрабатываются Google Play. Мы не получаем и не храним данные вашей банковской карты или платёжные реквизиты; нам может передаваться только подтверждение совершённой покупки, необходимое для активации платных функций.</li>
           </ul>
         </section>
 
@@ -732,6 +737,9 @@
           <h2 class="policy-section-title"><span class="policy-section-num">6.</span> Реклама и ваш выбор</h2>
           <p>
             Вы можете ограничить рекламное профилирование и управлять рекламным идентификатором в настройках Android (<em>Настройки → Google → Реклама</em>): отключить персонализацию рекламы либо сбросить/удалить рекламный идентификатор. Если вы находитесь в Европейской экономической зоне, Великобритании или другой юрисдикции, где требуется согласие, Приложение запрашивает его перед показом персонализированной рекламы, и вы можете изменить своё решение в настройках Приложения. Вы также можете полностью отключить рекламу с помощью платной опции, если она доступна в Приложении.
+          </p>
+          <p>
+            Для пользователей из ЕЭЗ и Великобритании согласие запрашивается через сертифицированную платформу управления согласием (CMP) Google до показа персонализированной рекламы.
           </p>
         </section>
 
@@ -752,21 +760,21 @@
         <section class="policy-section" id="ru-sec-9">
           <h2 class="policy-section-title"><span class="policy-section-num">9.</span> Трансграничная передача данных</h2>
           <p>
-            Сторонние сервисы (Google, LrcLib и магазины приложений) могут обрабатывать данные на серверах в других странах. Используя Приложение, вы понимаете, что такая обработка осуществляется этими сервисами по их собственным правилам.
+            Сторонние сервисы (Google и сервисы текстов песен и метаданных) могут обрабатывать данные на серверах в других странах. Используя Приложение, вы понимаете, что такая обработка осуществляется этими сервисами по их собственным правилам.
           </p>
         </section>
 
         <section class="policy-section" id="ru-sec-10">
           <h2 class="policy-section-title"><span class="policy-section-num">10.</span> Ваши права</h2>
           <p>
-            В зависимости от вашей страны (например, Республика Казахстан, ЕС, Великобритания или Россия), вы можете иметь право узнать, какие данные о вас обрабатываются, запросить их исправление или удаление, отозвать согласие, а также подать жалобу в надзорный орган. Поскольку мы не храним ваши персональные данные на своих серверах, большинство этих действий вы можете выполнить самостоятельно в настройках устройства и Приложения. По всем остальным вопросам пишите нам на <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, и мы ответим в разумный срок.
+            В зависимости от вашей страны (например, Республика Казахстан, ЕС или Великобритания), вы можете иметь право узнать, какие данные о вас обрабатываются, запросить их исправление или удаление, отозвать согласие, а также подать жалобу в надзорный орган. Поскольку мы не храним ваши персональные данные на своих серверах, большинство этих действий вы можете выполнить самостоятельно в настройках устройства и Приложения. По всем остальным вопросам пишите нам на <a href="mailto:feedplay.team@gmail.com">feedplay.team@gmail.com</a>, и мы ответим в разумный срок.
           </p>
         </section>
 
         <section class="policy-section" id="ru-sec-11">
           <h2 class="policy-section-title"><span class="policy-section-num">11.</span> Конфиденциальность детей</h2>
           <p>
-            Приложение не предназначено для детей младше 13 лет (или младше возраста цифрового согласия в вашей стране), и мы сознательно не собираем их персональные данные. Если вы считаете, что ребёнок предоставил нам персональную информацию, пожалуйста, свяжитесь с нами, и мы примем необходимые меры.
+            Приложение не предназначено для детей младше 13 лет (16 лет в ЕЭЗ, если местное право не устанавливает иное), и мы сознательно не собираем их персональные данные. Если вы считаете, что ребёнок предоставил нам персональную информацию, свяжитесь с нами, и мы примем необходимые меры.
           </p>
         </section>
 
