@@ -623,8 +623,8 @@ window.SITE_DATA = {
         ru: "Твоя фонотека под твоим контролем."
       },
       kicker: {
-        en: "Software · Flutter · Windows, macOS, Android",
-        ru: "Софт · Flutter · Windows, macOS, Android"
+        en: "Software · Flutter · Android",
+        ru: "Софт · Flutter · Android"
       },
       headline: {
         en: "A simple local music player for your library with flexible plans.",
@@ -638,26 +638,21 @@ window.SITE_DATA = {
       },
       banner: { image: "" },
       status: {
-        type: "dev",
-        label: { en: "In Development", ru: "В разработке" }
+        type: "free",
+        label: { en: "Free · Google Play", ru: "Бесплатно · Google Play" }
       },
       specs: {
         price: { en: "Free", ru: "Бесплатно" },
         priceSub: { en: "In-App Purchases", ru: "Встроенные покупки" },
         tariffsNote: {
-          en: "An ad-supported free version is available, along with subscriptions to EvenAudio Basic ($0.40), EvenAudio Plus ($1.00), EvenAudio Premium ($1.50), and EvenAudio Max ($3.50). A lifetime license for EvenAudio Premium is also available for $16.00.",
-          ru: "Доступна условно бесплатная версия с рекламой, а также подписка на тарифы EvenAudio Basic (0,4 $), EvenAudio Plus (1 $) и EvenAudio Premium (1,5 $), EvenAudio Max (3.5$). Кроме того, можно приобрести бессрочный доступ к EvenAudio Premium за 16 $."
+          en: "An ad-supported free version is available, along with subscriptions to EvenAudio Plus ($1.00), EvenAudio Premium ($2.00), and EvenAudio Max ($2.99). A lifetime license for EvenAudio Premium is also available for $12.99.",
+          ru: "Доступна условно бесплатная версия с рекламой, а также подписка на тарифы EvenAudio Plus (1 $), EvenAudio Premium (2 $) и EvenAudio Max (2,99 $). Кроме того, можно приобрести бессрочный доступ к EvenAudio Premium за 12,99 $."
         },
         tariffs: [
           {
             name: { en: "Free Tier", ru: "Бесплатная версия" },
             badge: { en: "Ad-supported", ru: "С рекламой" },
             price: { en: "Free", ru: "Бесплатно" }
-          },
-          {
-            name: "EvenAudio Basic",
-            badge: { en: "Subscription", ru: "Подписка" },
-            price: "0.40 $"
           },
           {
             name: "EvenAudio Plus",
@@ -667,28 +662,33 @@ window.SITE_DATA = {
           {
             name: "EvenAudio Premium",
             badge: { en: "Subscription", ru: "Подписка" },
-            price: "1.50 $"
+            price: "2.00 $"
           },
           {
             name: "EvenAudio Max",
             badge: { en: "Subscription", ru: "Подписка" },
-            price: "3.50 $"
+            price: "2.99 $"
           },
           {
             name: { en: "EvenAudio Premium (Lifetime)", ru: "EvenAudio Premium (Бессрочный)" },
             badge: { en: "One-time purchase", ru: "Бессрочный доступ" },
-            price: "16.00 $"
+            price: "12.99 $"
           }
         ],
         genre: { en: "Music Player", ru: "Аудиоплеер" },
-        platform: "Windows, macOS, Android",
+        platform: "Android",
         year: "2025–2026",
         language: "EN, RU",
         downloadSize: null,
         installSize: null,
         age: null
       },
-      screenshots: [],
+      screenshots: [
+        "EvenAudio/Screenshots/01-home.jpg",
+        "EvenAudio/Screenshots/02-library.jpg",
+        "EvenAudio/Screenshots/03-playlists.jpg",
+        "EvenAudio/Screenshots/04-karaoke.jpg"
+      ],
       description: {
         en: "EvenAudio is a simple local music player built around ownership, convenience, and control. Designed for clean, distraction-free listening with a free ad-supported tier, flexible subscriptions, and an optional lifetime purchase.",
         ru: "EvenAudio — лаконичный локальный аудиоплеер, созданный вокруг контроля над своей фонотекой и удобства. Предлагает бесплатную версию с рекламой, линейку подписок на выбор и бессрочную лицензию."
@@ -704,16 +704,22 @@ window.SITE_DATA = {
         {
           title: { en: "Built with Flutter", ru: "Разработано на Flutter" },
           desc: {
-            en: "Fast, minimal interface across desktop and mobile platforms.",
-            ru: "Быстрый и минималистичный интерфейс для десктопных и мобильных платформ."
+            en: "Fast, minimal interface built for Android.",
+            ru: "Быстрый и минималистичный интерфейс для Android."
           }
         }
       ],
       devNote: {
-        en: "In active development with Flutter and Dart.",
-        ru: "В активной разработке на базе Flutter и Dart."
+        en: "Available on Google Play for Android. Built with Flutter and Dart.",
+        ru: "Доступно в Google Play для Android. Разработано на базе Flutter и Dart."
       },
-      links: [],
+      links: [
+        {
+          label: { en: "Get it on Google Play", ru: "Скачать в Google Play" },
+          source: "Google Play",
+          url: "https://play.google.com/store/apps/details?id=com.EvenyouStudio.EvenAudio"
+        }
+      ],
       legalLinks: [
         {
           type: "privacy",
@@ -1045,8 +1051,8 @@ window.SITE_DATA = {
         ru: "Разработка EvenAudio: локальный аудиоплеер без облачного шума и алгоритмических лент."
       },
       summary: {
-        en: "How we are using Flutter and Dart to build a fast, distraction-free audio player for Windows, macOS, and Android.",
-        ru: "Как мы создаём быстрый и минималистичный плеер для собственной фонотеки на Windows, macOS и Android."
+        en: "How we are using Flutter and Dart to build a fast, distraction-free audio player for Android.",
+        ru: "Как мы создаём быстрый и минималистичный плеер для собственной фонотеки на Android."
       },
       body: [
         {
@@ -1054,10 +1060,10 @@ window.SITE_DATA = {
           ru: "Современные музыкальные сервисы перегружены навязчивыми алгоритмическими лентами, обязательными облачными аккаунтами и фоновой телеметрией. EvenAudio создаётся для простой задачи — удобного и быстрого прослушивания собственной локальной медиатеки."
         },
         {
-          heading: { en: "Cross-platform architecture", ru: "Кроссплатформенная архитектура" },
+          heading: { en: "Built for Android", ru: "Архитектура под Android" },
           text: {
-            en: "Built with Flutter and Dart, EvenAudio shares a unified minimalist interface across Windows, macOS, and Android while keeping resource usage minimal.",
-            ru: "Благодаря связке Flutter и Dart приложение сохраняет единый минималистичный интерфейс и высокую скорость работы на Windows, macOS и Android."
+            en: "Built with Flutter and Dart, EvenAudio delivers a clean, minimalist interface and smooth performance on Android while keeping resource usage minimal.",
+            ru: "Благодаря связке Flutter и Dart приложение сохраняет чистый минималистичный интерфейс и высокую скорость работы на Android при минимальном расходе ресурсов."
           }
         }
       ],
