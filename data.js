@@ -604,6 +604,86 @@ window.SITE_DATA = {
         ru: "В архиве как часть ранней истории студии."
       },
       links: []
+    },
+
+    {
+      id: "evenchess",
+      studio: "evenyou",
+      featured: false,
+      pricing: "free",
+      name: { en: "EvenChess", ru: "Шахматы" },
+      coverTitle: {
+        en: "Play & analyze right in your browser.",
+        ru: "Играй и разбирай партии в браузере."
+      },
+      kicker: {
+        en: "Web Chess · Bot, Pass & Play, Online P2P & Game Review",
+        ru: "Шахматы · Бот, Вдвоём, Онлайн по ссылке и Разбор партий"
+      },
+      headline: {
+        en: "Play against Stockfish, share a room link with a friend, and review your accuracy move by move.",
+        ru: "Партии против бота разного уровня, игра с другом на одном экране или онлайн по ссылке и глубокий разбор ходов."
+      },
+      icon: {
+        text: "♞",
+        image: "",
+        bg: "linear-gradient(135deg, #23252f, #0f1015)",
+        color: "#f5f5f7"
+      },
+      banner: { image: "" },
+      status: {
+        type: "free",
+        label: { en: "Free · Web", ru: "Бесплатно · Браузер" }
+      },
+      specs: {
+        price: { en: "Free", ru: "Бесплатно" },
+        genre: { en: "Board Strategy / Chess", ru: "Настольная стратегия / Шахматы" },
+        platform: "Web",
+        year: "2026",
+        language: "RU, EN",
+        downloadSize: null,
+        installSize: null,
+        age: "0+"
+      },
+      screenshots: [],
+      description: {
+        en: "Full-featured chess right inside your browser with zero accounts or downloads. Play against Stockfish (6 difficulty levels from ~450 to ~3000 Elo), pass & play with a friend on one screen, share a direct WebRTC P2P room link, import PGN/FEN positions, and run a move-by-move Game Review with accuracy %, evaluation chart, and best-move suggestions.",
+        ru: "Полноценные шахматы прямо в браузере без регистрации и установки. Играйте против Stockfish (6 уровней сложности от ~450 до ~3000 Эло), вдвоём на одном экране или онлайн по прямой P2P-ссылке с другом. После партии доступен подробный разбор ходов с точностью в %, графиком оценки и подсказками лучших продолжений."
+      },
+      features: [
+        {
+          title: { en: "Bot & Local 2P", ru: "Бот и вдвоём" },
+          desc: {
+            en: "6 Stockfish difficulty levels plus pass-and-play with optional auto-flip and chess clocks.",
+            ru: "6 уровней сложности Stockfish и игра вдвоём за одним экраном с часами и автоповоротом."
+          }
+        },
+        {
+          title: { en: "Online P2P by Link", ru: "Онлайн по ссылке" },
+          desc: {
+            en: "Direct browser-to-browser games via WebRTC (PeerJS) with room codes, clocks, draw offers, and rematch.",
+            ru: "Прямая игра между двумя браузерами через WebRTC (PeerJS) по короткой ссылке с часами и реваншем."
+          }
+        },
+        {
+          title: { en: "Game Review", ru: "Разбор партий" },
+          desc: {
+            en: "Move-by-move Stockfish review with White/Black accuracy %, interactive eval chart, and best-move arrows.",
+            ru: "Пошаговый разбор с точностью белых и чёрных в %, кликабельным графиком оценки и стрелками лучших ходов."
+          }
+        }
+      ],
+      devNote: {
+        en: "Offline modes run locally in your browser with zero server tracking. Powered by Stockfish (GPLv3), chess.js (BSD-2-Clause), and PeerJS (MIT).",
+        ru: "Офлайн-режимы работают полностью локально в браузере без отправки данных. Движок: Stockfish (GPLv3), правила: chess.js (BSD-2-Clause), P2P: PeerJS (MIT)."
+      },
+      links: [
+        {
+          label: { en: "Play in Browser", ru: "Играть в браузере" },
+          source: "Evenyou Studio · Web",
+          url: "chess.html"
+        }
+      ]
     }
   ],
 

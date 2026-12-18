@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шахматы · Evenyou Studio</title>
+
+  <!-- Иконка вкладки браузера (Favicon) -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Локальный шрифт Inter (GDPR-совместимо, без внешних запросов) -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <!-- Базовые стили сайта Evenyou Studio -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Стили страницы шахмат -->
+  <link rel="stylesheet" href="chess/chess.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (единственный тег <nav> на странице)
+       ========================================================================== -->
+  <nav>
+    <div class="nav-left" style="gap: 1.15rem;">
+      <a href="index.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img class="nav-logo-img" src="logo.png" alt="Evenyou Studio">
+      </a>
+      <span class="chess-nav-sep" aria-hidden="true">/</span>
+      <a href="index.html" class="chess-nav-back" title="Evenyou Studio">
+        <span aria-hidden="true">←</span>
+        <span class="back-text" data-ru="На сайт" data-en="Main Site">На сайт</span>
+      </a>
+      <span class="chess-nav-title" data-ru="Шахматы" data-en="Chess">Шахматы</span>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Переключатель звука -->
+      <button class="theme-toggle" id="btn-sound-top" type="button" onclick="window.EvenChessApp && window.EvenChessApp.toggleSound()" aria-label="Toggle Sound" title="Звук">
+        <svg id="sound-icon-on" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="sound-icon-off" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+
+      <!-- Переключатель темы (Светлая / Тёмная) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" onclick="window.EvenChessApp && window.EvenChessApp.toggleTheme()" aria-label="Toggle Theme">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- Переключатель языка EN / RU -->
+      <div class="lang-toggle">
+        <button class="lang-btn" id="btn-lang-en" type="button" onclick="window.EvenChessApp && window.EvenChessApp.setLang('en')">EN</button>
+        <button class="lang-btn active" id="btn-lang-ru" type="button" onclick="window.EvenChessApp && window.EvenChessApp.setLang('ru')">RU</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================================
+       2. РАБОЧАЯ ОБЛАСТЬ ШАХМАТ
+       ========================================================================== -->
+  <main class="chess-page" id="chess-page" data-board-theme="slate">
+    <div class="chess-workspace">
+
+      <!-- ── ЛЕВАЯ КОЛОНКА: ИГРОКИ, ШКАЛА ОЦЕНКИ, ДОСКА, УТИЛИТЫ ── -->
+      <section class="board-stage">
+
+        <!-- Верхний игрок -->
+        <div class="player-bar" id="player-bar-top">
+          <div class="player-info">
+            <div class="player-avatar black-piece" id="top-avatar">♚</div>
+            <div class="player-meta">
+              <div class="player-name-row">
+                <span class="player-name" id="top-name">Бот · Клубный</span>
+                <span class="player-badge" id="top-badge">~1300</span>
+              </div>
+              <div class="player-captured" id="top-captured"></div>
+            </div>
+          </div>
+          <div class="player-clock" id="top-clock">05:00</div>
+        </div>
+
+        <!-- Шкала оценки + Доска 8×8 -->
+        <div class="board-row">
+          <div class="eval-bar" id="eval-bar" aria-label="Evaluation bar">
+            <span class="eval-bar-label top" id="eval-label-top"></span>
+            <div class="eval-bar-white" id="eval-bar-white"></div>
+            <span class="eval-bar-label bottom" id="eval-label-bottom">0.0</span>
+          </div>
+
+          <div class="board-shell" id="board-shell">
+            <div class="chess-board" id="chess-board"></div>
+            <svg class="chess-arrows-svg" id="chess-arrows-svg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+
+            <!-- Выбор фигуры при превращении пешки -->
+            <div class="promotion-overlay" id="promotion-overlay">
+              <div class="promotion-box">
+                <p class="promotion-title" data-ru="Выберите фигуру" data-en="Promote pawn">Выберите фигуру</p>
+                <div class="promotion-choices" id="promotion-choices"></div>
+              </div>
+            </div>
+
+            <!-- Оверлей окончания партии -->
+            <div class="game-over-overlay" id="game-over-overlay">
+              <div class="game-over-card">
+                <div class="game-over-icon" id="game-over-icon">🏁</div>
+                <h2 class="game-over-title" id="game-over-title">Партия окончена</h2>
+                <p class="game-over-sub" id="game-over-sub"></p>
+                <div class="game-over-actions">
+                  <button type="button" class="chess-btn-blue" id="btn-overlay-review" data-ru="Разбор партии" data-en="Game Review">Разбор партии</button>
+                  <button type="button" class="chess-btn-primary" id="btn-overlay-rematch" data-ru="Новая партия / Реванш" data-en="New Game / Rematch">Новая партия / Реванш</button>
+                </div>
+                <button type="button" class="game-over-dismiss" id="btn-overlay-dismiss" data-ru="Посмотреть доску" data-en="Inspect board">Посмотреть доску</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Нижний игрок -->
+        <div class="player-bar" id="player-bar-bottom">
+          <div class="player-info">
+            <div class="player-avatar white-piece" id="bottom-avatar">♔</div>
+            <div class="player-meta">
+              <div class="player-name-row">
+                <span class="player-name" id="bottom-name">Вы</span>
+                <span class="player-badge" id="bottom-badge">Белые</span>
+              </div>
+              <div class="player-captured" id="bottom-captured"></div>
+            </div>
+          </div>
+          <div class="player-clock" id="bottom-clock">05:00</div>
+        </div>
+
+        <!-- Панель утилит под доской -->
+        <div class="board-toolbar" id="board-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="tool-btn" id="btn-flip" title="Flip board">⇅ <span data-ru="Повернуть" data-en="Flip">Повернуть</span></button>
+            <button type="button" class="tool-btn" id="btn-undo" title="Undo move">↶ <span data-ru="Отменить" data-en="Undo">Отменить</span></button>
+            <button type="button" class="tool-btn active" id="btn-toggle-eval" title="Toggle evaluation bar">▮ <span data-ru="Оценка" data-en="Eval">Оценка</span></button>
+          </div>
+          <div class="toolbar-group">
+            <select class="palette-select" id="board-theme-select" aria-label="Board theme">
+              <option value="slate" data-ru="Evenyou Slate" data-en="Evenyou Slate">Evenyou Slate</option>
+              <option value="wood" data-ru="Классика (дерево)" data-en="Classic Wood">Классика (дерево)</option>
+              <option value="tournament" data-ru="Турнирная" data-en="Tournament">Турнирная</option>
+            </select>
+            <button type="button" class="tool-btn" id="btn-sound-bar" title="Toggle sound">🔊</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ПРАВАЯ КОЛОНКА: ПАНЕЛЬ С ВКЛАДКАМИ «ИГРА» И «РАЗБОР» ── -->
+      <aside class="chess-sidebar">
+        <div class="sidebar-tabs" role="tablist">
+          <button type="button" class="sidebar-tab active" id="tab-btn-play" role="tab" aria-selected="true" data-ru="Игра" data-en="Play">Игра</button>
+          <button type="button" class="sidebar-tab" id="tab-btn-review" role="tab" aria-selected="false" data-ru="Разбор" data-en="Game Review">Разбор</button>
+        </div>
+
+        <!-- ── ВКЛАДКА 1: ИГРА ── -->
+        <div class="sidebar-panel active" id="panel-play" role="tabpanel">
+          <!-- Выбор 4 режимов -->
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" id="mode-btn-bot" data-mode="bot" data-ru="С ботом" data-en="vs Bot">С ботом</button>
+            <button type="button" class="mode-btn" id="mode-btn-local" data-mode="local" data-ru="Вдвоём" data-en="Local 2P">Вдвоём</button>
+            <button type="button" class="mode-btn" id="mode-btn-online" data-mode="online" data-ru="Онлайн P2P" data-en="Online P2P">Онлайн P2P</button>
+            <button type="button" class="mode-btn" id="mode-btn-analysis" data-mode="analysis" data-ru="Анализ / PGN" data-en="Analysis / PGN">Анализ / PGN</button>
+          </div>
+
+          <!-- Настройки: С ботом -->
+          <div class="mode-section active" id="mode-sec-bot">
+            <div class="field-row">
+              <label class="field-label" for="bot-level" data-ru="Сложность Stockfish" data-en="Stockfish Level">Сложность Stockfish</label>
+              <select class="chess-select" id="bot-level">
+                <option value="beginner">Новичок (~450)</option>
+                <option value="casual">Любитель (~850)</option>
+                <option value="club" selected>Клубный (~1300)</option>
+                <option value="advanced">Продвинутый (~1750)</option>
+                <option value="master">Мастер (~2200)</option>
+                <option value="maximum">Максимум (~3000)</option>
+              </select>
+            </div>
+            <div class="field-row-inline">
+              <div class="field-row">
+                <label class="field-label" for="bot-color" data-ru="Ваш цвет" data-en="Play as">Ваш цвет</label>
+                <select class="chess-select" id="bot-color">
+                  <option value="w" data-ru="Белые" data-en="White">Белые</option>
+                  <option value="random" data-ru="Случайный" data-en="Random">Случайный</option>
+                  <option value="b" data-ru="Чёрные" data-en="Black">Чёрные</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="bot-time" data-ru="Контроль" data-en="Time Control">Контроль</label>
+                <select class="chess-select" id="bot-time">
+                  <option value="0|0" data-ru="Без часов" data-en="No clock">Без часов</option>
+                  <option value="60|0">1+0 · Bullet</option>
+                  <option value="180|2">3+2 · Blitz</option>
+                  <option value="300|0" selected>5+0 · Blitz</option>
+                  <option value="600|0">10+0 · Rapid</option>
+                  <option value="900|10">15+10 · Rapid</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="chess-btn-primary" id="btn-start-bot" data-ru="Начать партию" data-en="Start Game">Начать партию</button>
+          </div>
+
+          <!-- Настройки: Вдвоём на одном экране -->
+          <div class="mode-section" id="mode-sec-local">
+            <div class="field-row">
+              <label class="field-label" for="local-time" data-ru="Контроль времени" data-en="Time Control">Контроль времени</label>
+              <select class="chess-select" id="local-time">
+                <option value="0|0" data-ru="Без часов" data-en="No clock">Без часов</option>
+                <option value="60|0">1+0 · Bullet</option>
+                <option value="180|2">3+2 · Blitz</option>
+                <option value="300|0" selected>5+0 · Blitz</option>
+                <option value="600|0">10+0 · Rapid</option>
+                <option value="900|10">15+10 · Rapid</option>
+              </select>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="local-autoflip" checked>
+              <span data-ru="Автоповорот доски после хода" data-en="Auto-flip board after move">Автоповорот доски после хода</span>
+            </label>
+            <button type="button" class="chess-btn-primary" id="btn-start-local" data-ru="Начать партию вдвоём" data-en="Start Local Game">Начать партию вдвоём</button>
+          </div>
+
+          <!-- Настройки: Онлайн P2P по ссылке -->
+          <div class="mode-section" id="mode-sec-online">
+            <div class="online-notice" data-ru="Онлайн-игра соединяет браузеры напрямую (WebRTC P2P) через публичный сигнальный сервер PeerJS — IP-адреса участников могут использоваться для установки соединения. Шкала оценки во время партии скрыта." data-en="Online play connects browsers directly (WebRTC P2P) via PeerJS signaling — players' IP addresses may be visible during connection setup. The eval bar is hidden during live games.">
+              Онлайн-игра соединяет браузеры напрямую (WebRTC P2P) через публичный сигнальный сервер PeerJS — IP-адреса участников могут использоваться для установки соединения. Шкала оценки во время партии скрыта.
+            </div>
+
+            <div class="field-row-inline">
+              <div class="field-row">
+                <label class="field-label" for="online-color" data-ru="Цвет создателя" data-en="Host Color">Цвет создателя</label>
+                <select class="chess-select" id="online-color">
+                  <option value="w" data-ru="Белые" data-en="White">Белые</option>
+                  <option value="random" data-ru="Случайный" data-en="Random">Случайный</option>
+                  <option value="b" data-ru="Чёрные" data-en="Black">Чёрные</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="online-time" data-ru="Контроль" data-en="Time Control">Контроль</label>
+                <select class="chess-select" id="online-time">
+                  <option value="0|0" data-ru="Без часов" data-en="No clock">Без часов</option>
+                  <option value="180|2">3+2 · Blitz</option>
+                  <option value="300|0" selected>5+0 · Blitz</option>
+                  <option value="600|0">10+0 · Rapid</option>
+                  <option value="900|10">15+10 · Rapid</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="chess-btn-primary" id="btn-create-room" data-ru="Создать комнату" data-en="Create Room">Создать комнату</button>
+
+            <div class="share-box" id="online-share-box" style="display:none;">
+              <div class="field-label" data-ru="Код комнаты для друга" data-en="Room code for friend">Код комнаты для друга</div>
+              <div class="share-row" style="align-items:center; justify-content:space-between;">
+                <span class="share-code" id="online-room-code">—</span>
+                <button type="button" class="chess-btn-secondary" id="btn-copy-room-link" data-ru="Скопировать ссылку" data-en="Copy Link">Скопировать ссылку</button>
+              </div>
+              <input type="text" class="chess-input" id="online-share-url" readonly>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="online-join-input" data-ru="Или введите код комнаты" data-en="Or enter room code">Или введите код комнаты</label>
+              <div class="join-row">
+                <input type="text" class="chess-input" id="online-join-input" placeholder="EVN-1234">
+                <button type="button" class="chess-btn-secondary" id="btn-join-room" data-ru="Войти" data-en="Join">Войти</button>
+              </div>
+            </div>
+
+            <div class="online-status">
+              <span class="online-dot" id="online-dot"></span>
+              <span id="online-status-text" data-ru="Не подключено" data-en="Not connected">Не подключено</span>
+            </div>
+          </div>
+
+          <!-- Настройки: Редактор / Анализ и импорт PGN/FEN -->
+          <div class="mode-section" id="mode-sec-analysis">
+            <div class="field-row">
+              <label class="field-label" for="pgn-import-input" data-ru="Вставьте PGN или FEN" data-en="Paste PGN or FEN">Вставьте PGN или FEN</label>
+              <textarea class="chess-textarea" id="pgn-import-input" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 ..."></textarea>
+            </div>
+            <div class="field-row-inline">
+              <button type="button" class="chess-btn-primary" id="btn-load-pgn" data-ru="Загрузить" data-en="Load">Загрузить</button>
+              <button type="button" class="chess-btn-secondary" id="btn-reset-analysis" data-ru="Начальная позиция" data-en="Start Position">Начальная позиция</button>
+            </div>
+          </div>
+
+          <!-- Предложение ничьей от соперника (для Онлайн / Вдвоём) -->
+          <div class="draw-offer-banner" id="draw-offer-banner">
+            <span id="draw-offer-text" data-ru="Соперник предлагает ничью." data-en="Opponent offers a draw.">Соперник предлагает ничью.</span>
+            <div class="draw-offer-actions">
+              <button type="button" class="chess-btn-primary" id="btn-draw-accept" style="padding:0.42rem 0.7rem;" data-ru="Принять" data-en="Accept">Принять</button>
+              <button type="button" class="chess-btn-secondary" id="btn-draw-decline" data-ru="Отклонить" data-en="Decline">Отклонить</button>
+            </div>
+          </div>
+
+          <!-- Живые линии Stockfish (режим анализа) -->
+          <div class="live-lines-box" id="live-lines-box">
+            <div class="field-label" id="live-lines-label" data-ru="Лучшие линии Stockfish" data-en="Stockfish Top Lines">Лучшие линии Stockfish</div>
+            <div id="live-lines-content"></div>
+          </div>
+
+          <!-- История ходов -->
+          <div class="moves-card">
+            <div class="moves-header">
+              <span data-ru="История ходов" data-en="Moves">История ходов</span>
+              <span id="moves-count">0</span>
+            </div>
+            <div class="moves-list" id="moves-list">
+              <div class="moves-empty" data-ru="Сделайте первый ход" data-en="Make the first move">Сделайте первый ход</div>
+            </div>
+          </div>
+
+          <!-- Навигация по ходам -->
+          <div class="nav-controls-row">
+            <button type="button" class="chess-btn-secondary" id="btn-nav-first" title="First">⏮</button>
+            <button type="button" class="chess-btn-secondary" id="btn-nav-prev" title="Previous">◀</button>
+            <button type="button" class="chess-btn-secondary" id="btn-nav-next" title="Next">▶</button>
+            <button type="button" class="chess-btn-secondary" id="btn-nav-last" title="Last">⏭</button>
+          </div>
+
+          <!-- Действия в партии -->
+          <div class="game-actions-row">
+            <button type="button" class="chess-btn-secondary" id="btn-hint" data-ru="Подсказка" data-en="Hint">Подсказка</button>
+            <button type="button" class="chess-btn-secondary" id="btn-copy-pgn" data-ru="Копировать PGN" data-en="Copy PGN">Копировать PGN</button>
+            <button type="button" class="chess-btn-secondary" id="btn-draw-offer" data-ru="Предложить ничью" data-en="Offer Draw">Предложить ничью</button>
+            <button type="button" class="chess-btn-secondary" id="btn-resign" data-ru="Сдаться" data-en="Resign">Сдаться</button>
+          </div>
+
+          <!-- Главная кнопка разбора -->
+          <button type="button" class="chess-btn-blue" id="btn-run-review" data-ru="Разбор партии (Stockfish)" data-en="Game Review (Stockfish)">Разбор партии (Stockfish)</button>
+          <div class="status-toast" id="status-toast"></div>
+        </div>
+
+        <!-- ── ВКЛАДКА 2: РАЗБОР ПАРТИИ (GAME REVIEW) ── -->
+        <div class="sidebar-panel" id="panel-review" role="tabpanel">
+          <!-- Прогресс анализа -->
+          <div class="review-progress-card" id="review-progress-card">
+            <div class="progress-meta">
+              <span id="review-progress-label" data-ru="Анализ позиции..." data-en="Analyzing position...">Анализ позиции...</span>
+              <span id="review-progress-count">0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="review-progress-fill"></div>
+            </div>
+            <button type="button" class="chess-btn-secondary" id="btn-cancel-review" data-ru="Отменить анализ" data-en="Cancel">Отменить анализ</button>
+          </div>
+
+          <!-- Пустое состояние -->
+          <div class="review-empty-card" id="review-empty-card">
+            <p data-ru="Сыграйте партию или загрузите PGN во вкладке «Игра», затем запустите пошаговый разбор движком Stockfish: точность в %, график перевеса и оценка каждого хода." data-en="Play a game or paste a PGN in the Play tab, then run a move-by-move Stockfish review: accuracy %, evaluation graph, and best-move suggestions.">
+              Сыграйте партию или загрузите PGN во вкладке «Игра», затем запустите пошаговый разбор движком Stockfish: точность в %, график перевеса и оценка каждого хода.
+            </p>
+            <button type="button" class="chess-btn-blue" id="btn-run-review-tab" data-ru="Запустить разбор" data-en="Start Review">Запустить разбор</button>
+          </div>
+
+          <!-- Результаты разбора -->
+          <div id="review-results" style="display:none; flex-direction:column; gap:0.85rem;">
+            <div class="accuracy-card">
+              <div class="accuracy-side">
+                <div class="accuracy-label" data-ru="Точность · Белые" data-en="Accuracy · White">Точность · Белые</div>
+                <div class="accuracy-value" id="review-acc-white">—</div>
+              </div>
+              <div class="accuracy-side">
+                <div class="accuracy-label" data-ru="Точность · Чёрные" data-en="Accuracy · Black">Точность · Чёрные</div>
+                <div class="accuracy-value" id="review-acc-black">—</div>
+              </div>
+            </div>
+
+            <!-- График оценки (кликабельный SVG) -->
+            <div class="review-chart-card">
+              <svg class="review-chart-svg" id="review-chart-svg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-label="Evaluation chart"></svg>
+            </div>
+
+            <!-- Карточка тренера по выбранному ходу -->
+            <div class="coach-card" id="coach-card">
+              <div class="coach-top">
+                <div class="coach-move-title" id="coach-move-title">—</div>
+                <span class="coach-eval-shift" id="coach-eval-shift">0.0</span>
+              </div>
+              <p class="coach-desc" id="coach-desc"></p>
+              <div class="coach-best-line" id="coach-best-line" style="display:none;"></div>
+              <div class="coach-actions">
+                <button type="button" class="chess-btn-secondary" id="btn-show-best-arrow" data-ru="Показать стрелку" data-en="Show best arrow">Показать стрелку</button>
+                <button type="button" class="chess-btn-secondary" id="btn-next-mistake" data-ru="Следующая ошибка →" data-en="Next mistake →">Следующая ошибка →</button>
+              </div>
+            </div>
+
+            <!-- Таблица категорий -->
+            <div class="review-breakdown" id="review-breakdown"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+
+  <!-- ==========================================================================
+       3. ПОДВАЛ САЙТА (FOOTER) — ЛИЦЕНЗИИ, ПРАВОВЫЕ МЕТКИ И ПРИВАТНОСТЬ
+       ========================================================================== -->
+  <footer>
+    <p class="footer-legal chess-footer-links"
+       data-ru="Офлайн-режимы (с ботом, вдвоём и разбор партий) работают полностью в браузере и не отправляют ваши данные на сервер. Онлайн-режим использует прямое соединение WebRTC P2P через PeerJS (MIT). Шахматный движок Stockfish распространяется по лицензии GPLv3 (исходный код: github.com/niklasf/stockfish.js), библиотека правил chess.js — по лицензии BSD-2-Clause. Все оценки ходов и графики формируются собственным алгоритмом Evenyou Studio. Evenyou Studio не связана с Chess.com и не аффилирована с ней."
+       data-en="Offline modes (vs Bot, Local 2P, and Game Review) run entirely inside your browser and send zero data to any server. Online mode uses direct WebRTC P2P via PeerJS (MIT). The Stockfish chess engine is licensed under GPLv3 (source: github.com/niklasf/stockfish.js), and chess.js is licensed under BSD-2-Clause. Move classifications and accuracy metrics are calculated independently by Evenyou Studio. Evenyou Studio is not affiliated with Chess.com.">
+      Офлайн-режимы (с ботом, вдвоём и разбор партий) работают полностью в браузере и не отправляют ваши данные на сервер. Онлайн-режим использует прямое соединение WebRTC P2P через PeerJS (MIT). Шахматный движок Stockfish распространяется по лицензии GPLv3 (исходный код: github.com/niklasf/stockfish.js), библиотека правил chess.js — по лицензии BSD-2-Clause. Все оценки ходов и графики формируются собственным алгоритмом Evenyou Studio. Evenyou Studio не связана с Chess.com и не аффилирована с ней.
+    </p>
+    <div class="footer-bottom">
+      <div class="footer-logo"><img src="logo.png" alt="Evenyou Studio"></div>
+      <div class="footer-meta">
+        <p class="footer-copy" data-ru="© 2026 Evenyou Studio · Все права защищены." data-en="© 2026 Evenyou Studio · All rights reserved.">© 2026 Evenyou Studio · Все права защищены.</p>
+        <p class="footer-privacy">
+          <a href="https://github.com/niklasf/stockfish.js" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">Stockfish (GPLv3)</a> · chess.js (BSD-2) · PeerJS (MIT)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Локальные скрипты (без внешних CDN; PeerJS подгружается лениво только для Онлайн P2P) -->
+  <script src="chess/vendor/chess.js"></script>
+  <script src="chess/chess-pieces.js"></script>
+  <script src="chess/chess-engine.js"></script>
+  <script src="chess/chess-app.js"></script>
+</body>
+</html>
