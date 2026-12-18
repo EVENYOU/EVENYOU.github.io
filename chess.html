@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="style.css">
 
   <!-- Стили страницы шахмат -->
-  <link rel="stylesheet" href="chess/chess.css">
+  <link rel="stylesheet" href="chess/chess.css?v=2">
 </head>
 <body>
 
@@ -120,20 +120,6 @@
                 <div class="promotion-choices" id="promotion-choices"></div>
               </div>
             </div>
-
-            <!-- Оверлей окончания партии -->
-            <div class="game-over-overlay" id="game-over-overlay">
-              <div class="game-over-card">
-                <div class="game-over-icon" id="game-over-icon">🏁</div>
-                <h2 class="game-over-title" id="game-over-title">Партия окончена</h2>
-                <p class="game-over-sub" id="game-over-sub"></p>
-                <div class="game-over-actions">
-                  <button type="button" class="chess-btn-blue" id="btn-overlay-review" data-ru="Разбор партии" data-en="Game Review">Разбор партии</button>
-                  <button type="button" class="chess-btn-primary" id="btn-overlay-rematch" data-ru="Новая партия / Реванш" data-en="New Game / Rematch">Новая партия / Реванш</button>
-                </div>
-                <button type="button" class="game-over-dismiss" id="btn-overlay-dismiss" data-ru="Посмотреть доску" data-en="Inspect board">Посмотреть доску</button>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -150,6 +136,15 @@
             </div>
           </div>
           <div class="player-clock" id="bottom-clock">05:00</div>
+        </div>
+
+        <!-- Живой комментарий тренера (режим «С ботом») -->
+        <div class="live-coach-banner" id="live-coach-banner" role="status" aria-live="polite">
+          <div class="live-coach-badge" id="live-coach-badge">🎓</div>
+          <div class="live-coach-body">
+            <div class="live-coach-title" id="live-coach-title" data-ru="Тренер готов" data-en="Coach ready">Тренер готов</div>
+            <div class="live-coach-text" id="live-coach-text" data-ru="Сделайте ход, и я прокомментирую его." data-en="Make a move and I’ll comment on it.">Сделайте ход, и я прокомментирую его.</div>
+          </div>
         </div>
 
         <!-- Панель утилит под доской -->
@@ -170,15 +165,9 @@
         </div>
       </section>
 
-      <!-- ── ПРАВАЯ КОЛОНКА: ПАНЕЛЬ С ВКЛАДКАМИ «ИГРА» И «РАЗБОР» ── -->
+      <!-- ── ПРАВАЯ КОЛОНКА: ЕДИНАЯ ПАНЕЛЬ (БЕЗ РАЗДЕЛЕНИЯ НА ВКЛАДКИ) ── -->
       <aside class="chess-sidebar">
-        <div class="sidebar-tabs" role="tablist">
-          <button type="button" class="sidebar-tab active" id="tab-btn-play" role="tab" aria-selected="true" data-ru="Игра" data-en="Play">Игра</button>
-          <button type="button" class="sidebar-tab" id="tab-btn-review" role="tab" aria-selected="false" data-ru="Разбор" data-en="Game Review">Разбор</button>
-        </div>
-
-        <!-- ── ВКЛАДКА 1: ИГРА ── -->
-        <div class="sidebar-panel active" id="panel-play" role="tabpanel">
+        <div class="sidebar-unified">
           <!-- Выбор 4 режимов -->
           <div class="mode-grid">
             <button type="button" class="mode-btn active" id="mode-btn-bot" data-mode="bot" data-ru="С ботом" data-en="vs Bot">С ботом</button>
@@ -221,6 +210,10 @@
                 </select>
               </div>
             </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="bot-coach-enabled">
+              <span data-ru="Играть с тренером (комментарии)" data-en="Play with Coach (live feedback)">Играть с тренером (комментарии)</span>
+            </label>
             <button type="button" class="chess-btn-primary" id="btn-start-bot" data-ru="Начать партию" data-en="Start Game">Начать партию</button>
           </div>
 
@@ -353,11 +346,11 @@
           <!-- Главная кнопка разбора -->
           <button type="button" class="chess-btn-blue" id="btn-run-review" data-ru="Разбор партии (Stockfish)" data-en="Game Review (Stockfish)">Разбор партии (Stockfish)</button>
           <div class="status-toast" id="status-toast"></div>
-        </div>
 
-        <!-- ── ВКЛАДКА 2: РАЗБОР ПАРТИИ (GAME REVIEW) ── -->
-        <div class="sidebar-panel" id="panel-review" role="tabpanel">
-          <!-- Прогресс анализа -->
+          <!-- ── РАЗБОР ПАРТИИ (GAME REVIEW) В ЕДИНОЙ ЛЕНТЕ ── -->
+          <div class="review-section-divider" id="review-section">
+            <h3 class="review-section-head" data-ru="Разбор партии" data-en="Game Review">Разбор партии</h3>
+            <!-- Прогресс анализа -->
           <div class="review-progress-card" id="review-progress-card">
             <div class="progress-meta">
               <span id="review-progress-label" data-ru="Анализ позиции..." data-en="Analyzing position...">Анализ позиции...</span>
@@ -390,9 +383,31 @@
               </div>
             </div>
 
+            <!-- Дружелюбные советы и рекомендации по партии -->
+            <div class="review-tips-card" id="review-tips-card">
+              <div class="review-tips-title" id="review-tips-title" data-ru="Советы по партии" data-en="Game Tips">Советы по партии</div>
+              <p class="review-tips-summary" id="review-tips-summary"></p>
+              <ul class="review-tips-list" id="review-tips-list"></ul>
+            </div>
+
             <!-- График оценки (кликабельный SVG) -->
             <div class="review-chart-card">
               <svg class="review-chart-svg" id="review-chart-svg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-label="Evaluation chart"></svg>
+            </div>
+
+            <!-- Переключатель ходов прямо в разборе -->
+            <div class="review-nav-card">
+              <div class="review-nav-top">
+                <span class="field-label" data-ru="Ходы партии" data-en="Review Moves">Ходы партии</span>
+                <span class="review-ply-counter" id="review-ply-counter">0 / 0</span>
+              </div>
+              <div class="review-moves-strip" id="review-moves-strip"></div>
+              <div class="nav-controls-row">
+                <button type="button" class="chess-btn-secondary" id="btn-rev-first" title="First">⏮</button>
+                <button type="button" class="chess-btn-secondary" id="btn-rev-prev" title="Previous">◀</button>
+                <button type="button" class="chess-btn-secondary" id="btn-rev-next" title="Next">▶</button>
+                <button type="button" class="chess-btn-secondary" id="btn-rev-last" title="Last">⏭</button>
+              </div>
             </div>
 
             <!-- Карточка тренера по выбранному ходу -->
@@ -402,6 +417,7 @@
                 <span class="coach-eval-shift" id="coach-eval-shift">0.0</span>
               </div>
               <p class="coach-desc" id="coach-desc"></p>
+              <div class="coach-tip" id="coach-tip" style="display:none;"></div>
               <div class="coach-best-line" id="coach-best-line" style="display:none;"></div>
               <div class="coach-actions">
                 <button type="button" class="chess-btn-secondary" id="btn-show-best-arrow" data-ru="Показать стрелку" data-en="Show best arrow">Показать стрелку</button>
@@ -411,6 +427,7 @@
 
             <!-- Таблица категорий -->
             <div class="review-breakdown" id="review-breakdown"></div>
+          </div>
           </div>
         </div>
       </aside>
@@ -441,8 +458,8 @@
 
   <!-- Локальные скрипты (без внешних CDN; PeerJS подгружается лениво только для Онлайн P2P) -->
   <script src="chess/vendor/chess.js"></script>
-  <script src="chess/chess-pieces.js"></script>
-  <script src="chess/chess-engine.js"></script>
-  <script src="chess/chess-app.js"></script>
+  <script src="chess/chess-pieces.js?v=2"></script>
+  <script src="chess/chess-engine.js?v=2"></script>
+  <script src="chess/chess-app.js?v=2"></script>
 </body>
 </html>

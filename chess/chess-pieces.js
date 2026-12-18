@@ -76,6 +76,44 @@
     osc.stop(now + duration + 0.015);
   }
 
+  function noiseBurst(duration, filterFreq, Q, gainPeak, delay) {
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + (delay || 0);
+    const sampleCount = Math.max(1, Math.floor(ac.sampleRate * duration));
+    const buffer = ac.createBuffer(1, sampleCount, ac.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.28));
+    }
+    const src = ac.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ac.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(filterFreq, now);
+    filter.Q.setValueAtTime(Q, now);
+
+    const gain = ac.createGain();
+    gain.gain.setValueAtTime(gainPeak, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ac.destination);
+    src.start(now);
+    src.stop(now + duration + 0.01);
+  }
+
+  function woodTap(intensity, delay) {
+    const scale = intensity || 1;
+    // Сухой щелчок дерева о дерево + глухой резонанс полой доски
+    noiseBurst(0.045, 1150, 2.2, 0.24 * scale, delay || 0);
+    noiseBurst(0.08, 420, 1.4, 0.16 * scale, (delay || 0) + 0.002);
+    tone(190, 92, 0.065, 0.18 * scale, 'triangle', delay || 0);
+    tone(480, 260, 0.032, 0.055 * scale, 'sine', delay || 0);
+  }
+
   window.ChessSound = {
     isMuted: function () {
       return muted;
@@ -94,31 +132,37 @@
       if (muted) return;
       switch (kind) {
         case 'move':
-          tone(340, 150, 0.065, 0.14, 'triangle', 0);
+          woodTap(1.0, 0);
           break;
         case 'capture':
-          tone(220, 82, 0.095, 0.22, 'sawtooth', 0);
-          tone(480, 190, 0.05, 0.1, 'triangle', 0.01);
+          // Двойной более тяжёлый деревянный стук (снять фигуру + поставить)
+          woodTap(0.75, 0);
+          noiseBurst(0.055, 1550, 1.8, 0.26, 0.028);
+          woodTap(1.25, 0.032);
           break;
         case 'castle':
-          tone(310, 160, 0.06, 0.13, 'triangle', 0);
-          tone(380, 190, 0.07, 0.13, 'triangle', 0.09);
+          // Два чётких хода: король и ладья
+          woodTap(0.95, 0);
+          woodTap(1.05, 0.13);
           break;
         case 'check':
-          tone(580, 440, 0.11, 0.13, 'sine', 0);
-          tone(820, 620, 0.09, 0.08, 'triangle', 0.02);
+          woodTap(1.1, 0);
+          tone(660, 520, 0.14, 0.1, 'sine', 0.02);
+          tone(880, 660, 0.12, 0.06, 'triangle', 0.05);
           break;
         case 'promote':
-          tone(440, 440, 0.08, 0.1, 'triangle', 0);
-          tone(554, 554, 0.08, 0.1, 'triangle', 0.07);
-          tone(659, 659, 0.16, 0.12, 'triangle', 0.14);
+          woodTap(1.0, 0);
+          tone(440, 440, 0.09, 0.08, 'triangle', 0.05);
+          tone(554.37, 554.37, 0.09, 0.08, 'triangle', 0.12);
+          tone(659.25, 659.25, 0.18, 0.1, 'sine', 0.19);
           break;
         case 'gameEnd':
-          tone(392, 392, 0.16, 0.11, 'sine', 0);
-          tone(523.25, 523.25, 0.28, 0.12, 'sine', 0.12);
+          woodTap(1.15, 0);
+          tone(392, 392, 0.18, 0.09, 'sine', 0.06);
+          tone(523.25, 523.25, 0.34, 0.1, 'sine', 0.19);
           break;
         default:
-          tone(320, 160, 0.06, 0.1, 'triangle', 0);
+          woodTap(0.9, 0);
       }
     }
   };

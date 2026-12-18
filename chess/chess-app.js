@@ -92,14 +92,15 @@
         maximum: 'Максимум (~3000)'
       },
       coachLines: {
-        great: 'Единственный или заметно сильнейший ход в сложной позиции.',
-        best: 'Самый точный ход согласно оценке движка.',
-        excellent: 'Практически не уступает первой линии.',
-        good: 'Солидный ход, позиция остаётся стабильной.',
-        inaccuracy: 'Есть более точное продолжение.',
-        mistake: 'Серьёзная уступка позиции — инициатива переходит сопернику.',
-        blunder: 'Грубая ошибка с большой потерей перевеса.'
-      }
+        great: 'Отличная находка! Это заметно сильнейший ход в сложной позиции.',
+        best: 'Блестяще — самый точный ход по версии движка.',
+        excellent: 'Очень хорошо, почти не уступает первой линии.',
+        good: 'Надёжный, спокойный ход — позиция остаётся под контролем.',
+        inaccuracy: 'Нормальный ход, но можно было сыграть чуть точнее.',
+        mistake: 'Тут вы немного отдали инициативу сопернику — давайте глянем альтернативу.',
+        blunder: 'Неприятный зевок, позиция резко изменилась. Ничего страшного — разберём!'
+      },
+      tipPrefix: 'Совет:'
     },
     en: {
       pageTitle: 'Chess · Evenyou Studio',
@@ -172,14 +173,15 @@
         maximum: 'Maximum (~3000)'
       },
       coachLines: {
-        great: 'The standout winning or saving move in a critical spot.',
-        best: 'The strongest move according to the engine.',
-        excellent: 'Almost identical to the top engine line.',
-        good: 'A solid choice that keeps the position stable.',
-        inaccuracy: 'A sharper continuation was available.',
-        mistake: 'Gives away meaningful advantage to your opponent.',
-        blunder: 'A major tactical or positional oversight.'
-      }
+        great: 'Awesome find! That is by far the strongest move in a tricky spot.',
+        best: 'Spot on — the engine’s number one choice.',
+        excellent: 'Very strong, almost identical to the top line.',
+        good: 'A solid, calm move that keeps things under control.',
+        inaccuracy: 'Playable, though a slightly sharper option was available.',
+        mistake: 'This hands some initiative to your opponent — worth checking the alternative.',
+        blunder: 'Tough break — this swings the position heavily. Let’s see how to improve it!'
+      },
+      tipPrefix: 'Tip:'
     }
   };
 
@@ -203,7 +205,11 @@
     // Режим с ботом
     botLevel: 'club',
     botHumanColor: 'w',
+    botCoachEnabled: false,
     botThinking: false,
+
+    // Имена и Elo из импортированного PGN
+    pgnPlayers: null,
 
     // Режим вдвоём
     localAutoFlip: true,
@@ -505,7 +511,9 @@
     if (clearReview) {
       state.reviewData = null;
       state.reviewRunning = false;
+      state.pgnPlayers = null;
     }
+    updateLiveCoachBanner(null);
     hideDrawBanner();
     hidePromotionOverlay();
     hideGameOverOverlay();
@@ -514,12 +522,21 @@
   function startBotGame() {
     state.mode = 'bot';
     state.botLevel = $('bot-level').value;
+    state.botCoachEnabled = Boolean($('bot-coach-enabled') && $('bot-coach-enabled').checked);
     const picked = $('bot-color').value;
     state.botHumanColor = picked === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : picked;
     state.orientation = state.botHumanColor;
     const tc = parseTimeControl($('bot-time').value);
     resetBoardToFen(STARTING_FEN, true);
     resetClocks(tc.baseSec, tc.incSec);
+    if (state.botCoachEnabled) {
+      updateLiveCoachBanner({
+        sym: '🎓',
+        color: '#0071e3',
+        title: state.lang === 'ru' ? 'Тренер готов' : 'Coach ready',
+        text: state.lang === 'ru' ? 'Сделайте ход, и я прокомментирую его.' : 'Make a move and I’ll comment on it.'
+      });
+    }
     setActiveTab('play');
     renderAll();
     if (state.botHumanColor === 'b') {
@@ -578,6 +595,16 @@
       if (window.EvenChessEngine) window.EvenChessEngine.cancelAnalysis();
 
       state.mode = 'analysis';
+      state.pgnPlayers = {
+        w: {
+          name: (header && header.White && header.White !== '?') ? header.White : '',
+          elo: (header && header.WhiteElo && header.WhiteElo !== '?') ? header.WhiteElo : ''
+        },
+        b: {
+          name: (header && header.Black && header.Black !== '?') ? header.Black : '',
+          elo: (header && header.BlackElo && header.BlackElo !== '?') ? header.BlackElo : ''
+        }
+      };
       state.game = new Chess(startFen);
       state.startFen = state.game.fen();
       state.fens = [state.startFen];
@@ -641,6 +668,7 @@
       state.reviewData = null;
     }
 
+    const fenBefore = state.fens[state.fens.length - 1];
     const mv = state.game.move({ from: from, to: to, promotion: promotion || undefined });
     if (!mv) return null;
 
@@ -704,7 +732,10 @@
 
     renderAll();
 
-    // Ответ бота или живой анализ
+    // Ответ бота, комментарий тренера или живой анализ
+    if (state.mode === 'bot' && state.botCoachEnabled && mover === state.botHumanColor && !state.gameResult) {
+      runLiveCoachComment(fenBefore, state.game.fen(), mv);
+    }
     if (state.mode === 'bot' && !state.gameResult) {
       maybeTriggerBotMove();
     } else if (state.mode === 'analysis') {
@@ -792,34 +823,16 @@
       window.ChessSound.play('gameEnd');
     }
     renderGameOverOverlay();
+    renderBoard();
     renderEvalBar();
     renderPlayers();
     renderActions();
   }
 
   function renderGameOverOverlay() {
+    // Плашка окончания партии отключена: результат показывается бейджами на углах королей.
     const overlay = $('game-over-overlay');
-    if (!overlay) return;
-    if (!state.gameResult || state.gameResult.dismissed) {
-      overlay.classList.remove('active');
-      return;
-    }
-    const r = state.gameResult;
-    const iconEl = $('game-over-icon');
-    const titleEl = $('game-over-title');
-    const subEl = $('game-over-sub');
-    if (r.winner === 'draw') {
-      iconEl.textContent = '½';
-      titleEl.textContent = tr().draw;
-    } else if (r.winner === 'w') {
-      iconEl.textContent = '♔';
-      titleEl.textContent = tr().whiteWon;
-    } else {
-      iconEl.textContent = '♚';
-      titleEl.textContent = tr().blackWon;
-    }
-    subEl.textContent = tr()[r.reasonKey] || '';
-    overlay.classList.add('active');
+    if (overlay) overlay.classList.remove('active');
   }
 
   function hideGameOverOverlay() {
@@ -857,6 +870,85 @@
       state.botThinking = false;
       renderPlayers();
     });
+  }
+
+  function updateLiveCoachBanner(info) {
+    const banner = $('live-coach-banner');
+    if (!banner) return;
+    if (!info || state.mode !== 'bot' || !state.botCoachEnabled) {
+      banner.classList.remove('active');
+      return;
+    }
+    const badgeEl = $('live-coach-badge');
+    const titleEl = $('live-coach-title');
+    const textEl = $('live-coach-text');
+    if (badgeEl) {
+      badgeEl.textContent = info.sym || '🎓';
+      badgeEl.style.background = info.color || '#0071e3';
+    }
+    if (titleEl) titleEl.textContent = info.title || '';
+    if (textEl) textEl.textContent = info.text || '';
+    banner.classList.add('active');
+  }
+
+  function runLiveCoachComment(fenBefore, fenAfter, mv) {
+    if (!window.EvenChessEngine) return;
+    const isRu = state.lang === 'ru';
+    const playedUci = mv.from + mv.to + (mv.promotion || '');
+    const moverColor = mv.color;
+
+    updateLiveCoachBanner({
+      sym: '…',
+      color: '#6b7280',
+      title: isRu ? 'Тренер оценивает ход…' : 'Coach is checking your move…',
+      text: mv.san
+    });
+
+    Promise.all([
+      window.EvenChessEngine.analyzePosition(fenBefore, 1, 9, 180),
+      window.EvenChessEngine.analyzePosition(fenAfter, 1, 9, 180)
+    ]).then(function (results) {
+      if (state.mode !== 'bot' || !state.botCoachEnabled) return;
+      const before = results[0];
+      const after = results[1];
+      if (!before || !after || before.cancelled || after.cancelled) return;
+
+      const winBeforeW = window.EvenChessEngine.evalBarPercentWhite(before.cpWhite, before.mateWhite);
+      const winAfterW = window.EvenChessEngine.evalBarPercentWhite(after.cpWhite, after.mateWhite);
+      const winBefore = moverColor === 'w' ? winBeforeW : 100 - winBeforeW;
+      const winAfter = moverColor === 'w' ? winAfterW : 100 - winAfterW;
+      const loss = Math.max(0, winBefore - winAfter);
+
+      const bestUci = (before.lines && before.lines[0] && before.lines[0].pv && before.lines[0].pv[0]) || '';
+      const bestSanList = bestUci ? window.EvenChessEngine.pvToSan(fenBefore, [bestUci], 1) : [];
+      const bestSan = bestSanList[0] || '';
+
+      let cls = 'good';
+      if (bestUci && bestUci === playedUci) cls = 'best';
+      else if (loss <= 2.5) cls = 'excellent';
+      else if (loss <= 6) cls = 'good';
+      else if (loss <= 13) cls = 'inaccuracy';
+      else if (loss <= 24) cls = 'mistake';
+      else cls = 'blunder';
+
+      const meta = window.EvenChessEngine.MOVE_CLASSES[cls];
+      let text = tr().coachLines[cls] || '';
+      if ((cls === 'inaccuracy' || cls === 'mistake' || cls === 'blunder') && bestSan && bestUci !== playedUci) {
+        text += ' ' + tr().betterWas + ' ' + bestSan;
+        state.engineArrows = [{
+          from: bestUci.slice(0, 2),
+          to: bestUci.slice(2, 4),
+          color: 'rgba(22, 163, 74, 0.85)'
+        }];
+        renderArrows();
+      }
+      updateLiveCoachBanner({
+        sym: meta ? meta.symbol : '•',
+        color: meta ? meta.color : '#0071e3',
+        title: mv.san + ' · ' + (meta ? meta.label[state.lang] : ''),
+        text: text
+      });
+    }).catch(function () {});
   }
 
   function scheduleLiveEval() {
@@ -1023,9 +1115,185 @@
     $('review-acc-white').textContent = rev.whiteAccuracy.toFixed(1) + '%';
     $('review-acc-black').textContent = rev.blackAccuracy.toFixed(1) + '%';
 
+    renderTipsCard(rev);
     renderEvalChart(rev);
+    renderReviewMovesStrip(rev);
     renderCoachCard(rev);
     renderBreakdownTable(rev);
+  }
+
+  function renderReviewMovesStrip(rev) {
+    const strip = $('review-moves-strip');
+    const counter = $('review-ply-counter');
+    const moves = rev.moves || [];
+    if (counter) {
+      counter.textContent = state.viewPly + ' / ' + moves.length;
+    }
+    if (!strip) return;
+
+    const frag = document.createDocumentFragment();
+    moves.forEach(function (mv, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'review-move-chip' + (state.viewPly === idx + 1 ? ' active' : '');
+      const numText = mv.moveNumber + (mv.color === 'w' ? '.' : '…');
+      btn.innerHTML =
+        '<span class="chip-dot" style="background:' + mv.classColor + '"></span>' +
+        '<span>' + numText + ' ' + mv.san + '</span>';
+      btn.onclick = function () { goToPly(idx + 1); };
+      frag.appendChild(btn);
+    });
+
+    strip.innerHTML = '';
+    strip.appendChild(frag);
+    const activeChip = strip.querySelector('.review-move-chip.active');
+    if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+      activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    const firstBtn = $('btn-rev-first');
+    const prevBtn = $('btn-rev-prev');
+    const nextBtn = $('btn-rev-next');
+    const lastBtn = $('btn-rev-last');
+    if (firstBtn) firstBtn.disabled = state.viewPly <= 0;
+    if (prevBtn) prevBtn.disabled = state.viewPly <= 0;
+    if (nextBtn) nextBtn.disabled = state.viewPly >= moves.length;
+    if (lastBtn) lastBtn.disabled = state.viewPly >= moves.length;
+  }
+
+  function buildGameTips(rev) {
+    const isRu = state.lang === 'ru';
+    const wAcc = rev.whiteAccuracy;
+    const bAcc = rev.blackAccuracy;
+    const totalBlunders = rev.whiteCounts.blunder + rev.blackCounts.blunder;
+    const totalMistakes = rev.whiteCounts.mistake + rev.blackCounts.mistake;
+    const totalInacc = rev.whiteCounts.inaccuracy + rev.blackCounts.inaccuracy;
+    const totalGreat = rev.whiteCounts.great + rev.blackCounts.great;
+
+    // Определяем сторону пользователя (если игра с ботом или онлайн)
+    const userSide = state.mode === 'bot'
+      ? state.botHumanColor
+      : (state.mode === 'online' ? state.onlineMyColor : null);
+    const focusAcc = userSide === 'w' ? wAcc : (userSide === 'b' ? bAcc : Math.max(wAcc, bAcc));
+    const focusCounts = userSide === 'w' ? rev.whiteCounts : (userSide === 'b' ? rev.blackCounts : {
+      great: totalGreat,
+      blunder: totalBlunders,
+      mistake: totalMistakes,
+      inaccuracy: totalInacc
+    });
+
+    let summary = '';
+    if (focusAcc >= 85) {
+      summary = isRu
+        ? 'Отличная партия! Ходы были очень точными и продуманными.'
+        : 'Great game! Your moves were remarkably accurate and composed.';
+    } else if (focusAcc >= 70) {
+      summary = isRu
+        ? 'Хорошая игра с крепкой основой. Есть пара моментов, которые помогут стать ещё сильнее.'
+        : 'Solid game with a good foundation. A couple of moments are worth a closer look.';
+    } else {
+      summary = isRu
+        ? 'Боевая партия! Ошибки — лучший способ вырасти. Посмотрите ключевые повороты ниже.'
+        : 'Fighting game! Reviewing the turning points below is the fastest way to level up.';
+    }
+
+    const tips = [];
+    if (focusCounts.great > 0) {
+      tips.push(isRu
+        ? 'Вы нашли ' + focusCounts.great + ' сильных ход(а) — так держать!'
+        : 'You spotted ' + focusCounts.great + ' great move(s) — keep trusting your calculation!');
+    }
+    if (focusCounts.blunder > 0) {
+      tips.push(isRu
+        ? 'Перед каждым ходом делайте короткую проверку «шахи — взятия — нападения», чтобы избежать зевков (' + focusCounts.blunder + ').'
+        : 'Before moving, run a quick “checks, captures, threats” scan to cut down on blunders (' + focusCounts.blunder + ').');
+    } else if (focusCounts.mistake > 0) {
+      tips.push(isRu
+        ? 'Зевков не было — отличный плюс! Разберите ' + focusCounts.mistake + ' ошиб., нажав «Следующая ошибка →».'
+        : 'Zero blunders — nice! Step through your ' + focusCounts.mistake + ' mistake(s) with “Next mistake →”.');
+    }
+
+    const openingErrors = rev.moves.filter(function (m) {
+      const sideOk = !userSide || m.color === userSide;
+      return sideOk && m.moveNumber <= 10 && (m.classification === 'mistake' || m.classification === 'blunder');
+    }).length;
+    if (openingErrors > 0) {
+      tips.push(isRu
+        ? 'В дебюте (ходы 1–10) старайтесь быстрее выводить коней и слонов, бороться за центр и делать рокировку.'
+        : 'In the opening (moves 1–10), prioritize developing knights and bishops, fighting for the center, and castling early.');
+    }
+
+    const hadMateSwing = rev.moves.some(function (m) {
+      const sideOk = !userSide || m.color === userSide;
+      return sideOk && (m.classification === 'blunder' || m.classification === 'mistake') &&
+        (String(m.evalAfterText).indexOf('M') !== -1 || String(m.evalBeforeText).indexOf('M') !== -1);
+    });
+    if (hadMateSwing) {
+      tips.push(isRu
+        ? 'В партии встретились матовые угрозы — уделяйте особое внимание безопасности короля.'
+        : 'There were mating threats in this game — keep an extra eye on king safety.');
+    }
+
+    if (tips.length === 0) {
+      tips.push(isRu
+        ? 'Почти безошибочная игра! Попробуйте сыграть против более сильного уровня Stockfish.'
+        : 'Nearly flawless play! Try stepping up to a stronger Stockfish level next.');
+    }
+
+    return { summary: summary, tips: tips.slice(0, 3) };
+  }
+
+  function renderTipsCard(rev) {
+    const summaryEl = $('review-tips-summary');
+    const listEl = $('review-tips-list');
+    if (!summaryEl || !listEl) return;
+    const data = buildGameTips(rev);
+    summaryEl.textContent = data.summary;
+    listEl.innerHTML = data.tips.map(function (item) {
+      return '<li>' + item + '</li>';
+    }).join('');
+  }
+
+  function buildMoveTip(mv) {
+    const isRu = state.lang === 'ru';
+    const san = mv.san || '';
+    const bestSan = mv.bestSan || '';
+    const evalAfter = String(mv.evalAfterText || '');
+    const evalBefore = String(mv.evalBeforeText || '');
+
+    if (san.indexOf('#') !== -1) {
+      return isRu
+        ? 'Мат! Красивое завершение партии.'
+        : 'Checkmate! A clean finish to the game.';
+    }
+    if (mv.classification === 'blunder' || mv.classification === 'mistake') {
+      if (evalAfter.indexOf('M') !== -1 && evalBefore.indexOf('M') === -1) {
+        return isRu
+          ? 'Этот ход открыл дорогу к матовой атаке. Защитите короля' + (bestSan ? ' — например, через ' + bestSan : '') + '.'
+          : 'This allowed a mating attack. Prioritize king safety' + (bestSan ? ' — e.g. ' + bestSan : '') + '.';
+      }
+      if (mv.moveNumber <= 8 && (san[0] === 'Q' || san[0] === 'K')) {
+        return isRu
+          ? 'В начале партии ранняя активность ферзя или короля часто опасна — лучше развивать лёгкие фигуры' + (bestSan ? ' (' + bestSan + ')' : '') + '.'
+          : 'Moving the queen or king early can be risky — developing minor pieces first' + (bestSan ? ' (' + bestSan + ')' : '') + ' is safer.';
+      }
+      if (bestSan && mv.bestUci !== mv.playedUci) {
+        return isRu
+          ? 'Проверьте зелёную стрелку: ход ' + bestSan + ' лучше защищает позицию и сохраняет инициативу.'
+          : 'Follow the green arrow: ' + bestSan + ' keeps your pieces safer and holds the initiative.';
+      }
+    }
+    if (mv.classification === 'inaccuracy' && bestSan && mv.bestUci !== mv.playedUci) {
+      return isRu
+        ? 'Позиция остаётся играбельной, но ' + bestSan + ' давал более активную игру.'
+        : 'Still playable, though ' + bestSan + ' would give you more active play.';
+    }
+    if (mv.classification === 'great') {
+      return isRu
+        ? 'Именно такие точные решения выигрывают партии!'
+        : 'Finding critical moves like this wins games!';
+    }
+    return '';
   }
 
   function renderEvalChart(rev) {
@@ -1081,6 +1349,7 @@
     const titleEl = $('coach-move-title');
     const shiftEl = $('coach-eval-shift');
     const descEl = $('coach-desc');
+    const tipEl = $('coach-tip');
     const bestEl = $('coach-best-line');
     const showArrowBtn = $('btn-show-best-arrow');
 
@@ -1088,6 +1357,7 @@
       titleEl.textContent = tr().startPosHint;
       shiftEl.textContent = rev.evalCurve[0] ? rev.evalCurve[0].text : '0.0';
       descEl.textContent = '';
+      if (tipEl) tipEl.style.display = 'none';
       bestEl.style.display = 'none';
       if (showArrowBtn) showArrowBtn.disabled = true;
       return;
@@ -1099,7 +1369,17 @@
       '<span class="breakdown-sym" style="background:' + mv.classColor + '">' + mv.symbol + '</span>' +
       '<span>' + mv.moveNumber + (mv.color === 'w' ? '. ' : '... ') + mv.san + ' · ' + clsMeta.label[state.lang] + '</span>';
     shiftEl.textContent = mv.evalBeforeText + ' → ' + mv.evalAfterText;
-    descEl.textContent = tr().coachLines[mv.classification] + ' ' + tr().winLossText + ' ' + mv.winLoss.toFixed(1) + '%.';
+    descEl.textContent = tr().coachLines[mv.classification];
+
+    const tipText = buildMoveTip(mv);
+    if (tipEl) {
+      if (tipText) {
+        tipEl.style.display = 'block';
+        tipEl.textContent = tr().tipPrefix + ' ' + tipText;
+      } else {
+        tipEl.style.display = 'none';
+      }
+    }
 
     if (mv.bestSan && mv.bestUci !== mv.playedUci) {
       bestEl.style.display = 'block';
@@ -1464,6 +1744,13 @@
     const lastMv = state.viewPly > 0 ? state.moves[state.viewPly - 1] : null;
     const checkKing = g.in_check() ? findKingSquare(g, g.turn()) : null;
     const mvReview = (state.reviewData && state.viewPly > 0) ? state.reviewData.moves[state.viewPly - 1] : null;
+    const isFinalView = state.viewPly === state.moves.length;
+    const mateWinner = g.in_checkmate() ? (g.turn() === 'w' ? 'b' : 'w') : null;
+    const endWinner = mateWinner || (isFinalView && state.gameResult && (state.gameResult.winner === 'w' || state.gameResult.winner === 'b') ? state.gameResult.winner : null);
+    const endLoser = endWinner ? (endWinner === 'w' ? 'b' : 'w') : null;
+    const winnerKingSq = endWinner ? findKingSquare(g, endWinner) : null;
+    const loserKingSq = endLoser ? findKingSquare(g, endLoser) : null;
+    const isMateEnd = Boolean(mateWinner) || (isFinalView && state.gameResult && state.gameResult.reasonKey === 'reasonMate');
 
     const legalMap = {};
     state.legalTargets.forEach(function (m) { legalMap[m.to] = m; });
@@ -1484,7 +1771,12 @@
         else if (state.selectedSq === sq) sqEl.classList.add('selected');
         else if (lastMv && (lastMv.from === sq || lastMv.to === sq)) sqEl.classList.add('last-move');
 
-        if (checkKing === sq) sqEl.classList.add('in-check');
+        if (lastMv && lastMv.to === sq) sqEl.classList.add('piece-just-moved');
+        if (checkKing === sq) {
+          sqEl.classList.add('in-check');
+          if (g.in_checkmate()) sqEl.classList.add('king-mated');
+          else sqEl.classList.add('king-in-check');
+        }
         if (state.dragState && state.dragState.from === sq) sqEl.classList.add('dragging');
 
         // Координаты
@@ -1526,6 +1818,19 @@
           badge.style.background = mvReview.classColor;
           badge.textContent = mvReview.symbol;
           sqEl.appendChild(badge);
+        }
+
+        // Бейджи окончания партии на углах королей
+        if (winnerKingSq === sq) {
+          const wBadge = document.createElement('div');
+          wBadge.className = 'king-end-badge winner';
+          wBadge.textContent = state.lang === 'ru' ? 'Победитель' : 'Winner';
+          sqEl.appendChild(wBadge);
+        } else if (loserKingSq === sq && isMateEnd) {
+          const lBadge = document.createElement('div');
+          lBadge.className = 'king-end-badge loser';
+          lBadge.textContent = state.lang === 'ru' ? 'Мат' : 'Mate';
+          sqEl.appendChild(lBadge);
         }
 
         frag.appendChild(sqEl);
@@ -1599,6 +1904,15 @@
           badge: tr().localTag
         };
       }
+      if (state.mode === 'analysis' && state.pgnPlayers) {
+        const p = state.pgnPlayers[color];
+        if (p && (p.name || p.elo)) {
+          return {
+            name: p.name || (color === 'w' ? tr().white : tr().black),
+            badge: p.elo ? p.elo : 'PGN'
+          };
+        }
+      }
       return {
         name: color === 'w' ? tr().white : tr().black,
         badge: 'PGN'
@@ -1659,6 +1973,7 @@
     const bar = $('eval-bar');
     const barTop = $('player-bar-top');
     const barBottom = $('player-bar-bottom');
+    const coachBanner = $('live-coach-banner');
     const toolbar = $('board-toolbar');
     const toggleBtn = $('btn-toggle-eval');
 
@@ -1666,6 +1981,7 @@
     if (bar) bar.classList.toggle('hidden', !visible);
     if (barTop) barTop.classList.toggle('eval-hidden', !visible);
     if (barBottom) barBottom.classList.toggle('eval-hidden', !visible);
+    if (coachBanner) coachBanner.classList.toggle('eval-hidden', !visible);
     if (toolbar) toolbar.classList.toggle('eval-hidden', !visible);
     if (toggleBtn) {
       toggleBtn.classList.toggle('active', visible);
@@ -1778,15 +2094,15 @@
     if (state.reviewData) renderReviewPanel();
   }
 
-  /* ── Вкладки и переключение режимов ── */
+  /* ── Единая панель и переключение режимов ── */
   function setActiveTab(tab) {
     state.activeTab = tab;
-    $('tab-btn-play').classList.toggle('active', tab === 'play');
-    $('tab-btn-review').classList.toggle('active', tab === 'review');
-    $('tab-btn-play').setAttribute('aria-selected', tab === 'play' ? 'true' : 'false');
-    $('tab-btn-review').setAttribute('aria-selected', tab === 'review' ? 'true' : 'false');
-    $('panel-play').classList.toggle('active', tab === 'play');
-    $('panel-review').classList.toggle('active', tab === 'review');
+    if (tab === 'review') {
+      const sec = $('review-section');
+      if (sec && typeof sec.scrollIntoView === 'function') {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   }
 
   function selectModeUI(mode) {
@@ -1927,8 +2243,24 @@
 
   /* ── Привязка кнопок интерфейса ── */
   function bindControls() {
-    $('tab-btn-play').onclick = function () { setActiveTab('play'); };
-    $('tab-btn-review').onclick = function () { setActiveTab('review'); };
+    if ($('tab-btn-play')) $('tab-btn-play').onclick = function () { setActiveTab('play'); };
+    if ($('tab-btn-review')) $('tab-btn-review').onclick = function () { setActiveTab('review'); };
+
+    if ($('bot-coach-enabled')) {
+      $('bot-coach-enabled').onchange = function () {
+        state.botCoachEnabled = this.checked;
+        if (!this.checked) {
+          updateLiveCoachBanner(null);
+        } else if (state.mode === 'bot') {
+          updateLiveCoachBanner({
+            sym: '🎓',
+            color: '#0071e3',
+            title: state.lang === 'ru' ? 'Тренер готов' : 'Coach ready',
+            text: state.lang === 'ru' ? 'Сделайте ход, и я прокомментирую его.' : 'Make a move and I’ll comment on it.'
+          });
+        }
+      };
+    }
 
     ['bot', 'local', 'online', 'analysis'].forEach(function (m) {
       $('mode-btn-' + m).onclick = function () { selectModeUI(m); };
@@ -1970,6 +2302,11 @@
     $('btn-nav-prev').onclick = function () { goToPly(state.viewPly - 1); };
     $('btn-nav-next').onclick = function () { goToPly(state.viewPly + 1); };
     $('btn-nav-last').onclick = function () { goToPly(state.moves.length); };
+
+    if ($('btn-rev-first')) $('btn-rev-first').onclick = function () { goToPly(0); };
+    if ($('btn-rev-prev')) $('btn-rev-prev').onclick = function () { goToPly(state.viewPly - 1); };
+    if ($('btn-rev-next')) $('btn-rev-next').onclick = function () { goToPly(state.viewPly + 1); };
+    if ($('btn-rev-last')) $('btn-rev-last').onclick = function () { goToPly(state.moves.length); };
 
     $('btn-hint').onclick = function () {
       if (state.mode === 'online' && state.onlineConnected && !state.gameResult) {
@@ -2047,12 +2384,12 @@
     };
     $('btn-next-mistake').onclick = jumpToNextMistake;
 
-    $('btn-overlay-review').onclick = function () {
+    if ($('btn-overlay-review')) $('btn-overlay-review').onclick = function () {
       if (state.gameResult) state.gameResult.dismissed = true;
       hideGameOverOverlay();
       startGameReview();
     };
-    $('btn-overlay-rematch').onclick = function () {
+    if ($('btn-overlay-rematch')) $('btn-overlay-rematch').onclick = function () {
       if (state.mode === 'online' && state.onlineConnected) {
         state.onlineMyColor = state.onlineMyColor === 'w' ? 'b' : 'w';
         state.orientation = state.onlineMyColor;
@@ -2066,7 +2403,7 @@
         startBotGame();
       }
     };
-    $('btn-overlay-dismiss').onclick = function () {
+    if ($('btn-overlay-dismiss')) $('btn-overlay-dismiss').onclick = function () {
       if (state.gameResult) state.gameResult.dismissed = true;
       hideGameOverOverlay();
     };
